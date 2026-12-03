@@ -1,0 +1,59 @@
+# Round 2, machine-readable. Mirrors PREREGISTRATION_ROUND2.md. Approved by the owner 2026-12-03.
+# Portfolios, weights, limits, costs, mechanics and missing-history rule: configs/prereg.yaml (round 1), unchanged.
+# Research only, not financial advice. Built with AI assistance (Claude).
+
+version: 2
+approved: 2026-12-03
+
+periods:
+  data_start: 2002-01-01           # earliest US-listed fund history used for lookbacks
+  in_sample: [2010-01, 2026-11]    # setting choice only; reported as in-sample
+  history_test: [2005-01, 2009-12] # global portfolios only, run once after the choice is committed
+history_test_portfolios: [gl_cons, gl_bal, gl_growth]
+
+growth_sleeves:
+  global: [gl_equity, gl_property, gl_gold, gl_commodities, us_hy, bitcoin]
+  sa: [gl_equity]                  # in SA portfolios only the offshore equity sleeve is filtered
+
+strategies:
+  T1:
+    name: Hybrid demon rebalancer with a crash brake
+    rule: >
+      targets = strategic weights; while main_equity's month-end level is below the mean of its last 10
+      month-end levels (at least 6), every equity-class target is halved and the removed weight goes to
+      the destination (the portfolio's bonds sleeve, or its cash sleeve). Trade to target when any sleeve
+      is more than threshold pp from target, at quarter-ends, or when the brake state changes.
+    grid: {threshold_pp: [2.5, 5], destination: [bonds, cash]}
+  T2:
+    name: Growth-asset trend overlay with a buffer
+    rule: >
+      each growth sleeve has a state, starting in; at each month-end, ratio = level / mean of last 10
+      month-end levels - 1; in -> out when ratio < -buffer, out -> in when ratio > +buffer. Out sleeves'
+      strategic weight goes to cash. Trade to target when any state changes, and at quarter-ends.
+    grid: {buffer_pct: [0, 2, 4]}
+  T3:
+    name: Core and satellite
+    rule: >
+      target = 0.8 x strategic weights + 0.2 x satellite target, then limits. Trade to target when any
+      sleeve is more than 2.5 pp from target, or at quarter-ends.
+    grid: {satellite: [trend10, dualmom12_top3]}   # round 1 S4 (10 months) / S5 (12 months, top 3)
+  T4a:
+    name: Low-cost risk parity
+    rule: round 1 S2 with a 24-month window; trade fully to target only when any sleeve is more than band pp from it
+    grid: {band_pp: [3, 5]}
+  T4b:
+    name: Low-cost dual momentum
+    rule: round 1 S5 with 12 months, top 5; trade fully to target only when any sleeve is more than band pp from it
+    grid: {band_pp: [3, 5]}
+
+trials: {sa: 36, global: 34}       # round 1 (23 / 21) + round 2 (13)
+
+selection:
+  setting: neighbourhood median Sharpe over in_sample across the strategy's portfolios (round 1 rule)
+  history_test_pass: >
+    mean Sharpe over the three global portfolios above the benchmark's, and max drawdown no more than
+    5 pp deeper than the benchmark's in each
+  promotion:
+    global: 12 months live, live condition as history_test_pass over the group, and passed the history test
+    sa: 24 months live, live condition over the group
+    several_qualify: equal blend of their target weights, then limits

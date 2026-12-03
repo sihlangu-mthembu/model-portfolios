@@ -9,14 +9,15 @@ from mp.config import CFG, assert_frozen
 from mp.engine import STRATEGIES, View, applies, limits, portfolio, simulate, summary, variants
 from mp.panel import build
 from mp.tournament import CONTENDERS, PORTFOLIOS, neighbours
+from mp.round2 import NEW
 
 STARTS = {"STXILB.JO": "2017-02-01", "STXGOV.JO": "2020-05-07", "CSPROP.JO": "2011-05-02",
           "STXPRO.JO": "2017-02-01", "BTC-USD": "2014-09-17"}
 
 
-def fake_raw(tmp_path, flat=False, seed=1):
+def fake_raw(tmp_path, flat=False, seed=1, start="2009-01-02"):
     rng = np.random.default_rng(seed)
-    days = pd.bdate_range("2009-01-02", "2026-11-30")
+    days = pd.bdate_range(start, "2026-11-30")
     from data.download import tickers
     cols = {}
     for t in tickers():
@@ -26,14 +27,14 @@ def fake_raw(tmp_path, flat=False, seed=1):
         p = pd.Series(100 * np.exp(np.cumsum(r)), index=days)
         if t == "ZAR=X":
             p = p / 100 * 14
-        start = STARTS.get(t)
-        if start:
-            p[p.index < start] = np.nan
+        first = STARTS.get(t) or ("2009-01-02" if t.endswith(".JO") else None)
+        if first:
+            p[p.index < first] = np.nan
         cols[t] = p
     prices = pd.DataFrame(cols)
     prices.index.name = "date"
     prices.to_csv(tmp_path / "prices.csv")
-    months = pd.period_range("2008-12", "2026-11", freq="M")
+    months = pd.period_range(pd.Period(start[:7], "M") - 1, "2026-11", freq="M")
     lvl = 0.0 if flat else 1.0
     rates = pd.DataFrame({"sa_10y": 9.0 * lvl + (0 if flat else rng.normal(0, 0.2, len(months)).cumsum() * 0.1),
                           "sa_3m_tbill": 6.0 * lvl, "us_3m_tbill": 2.0 * lvl}, index=months.astype(str))
@@ -85,14 +86,14 @@ def test_limits_and_bitcoin_cap(panels):
                 continue
             for params in variants(code):
                 run = simulate(panels[p.ccy], p, code, params, "2010-01", "2026-11")
-                w = run.weights
-                assert np.allclose(w.sum(axis=1), 1, atol=1e-9)
+                w = run.weights[run.traded]
+                assert np.allclose(run.weights.sum(axis=1), 1, atol=1e-9)
                 assert (w.values >= -1e-12).all()
-                if p.is_sa and code not in ("R", "S1", "B"):
+                if p.is_sa:
                     eq = w[[s for s, c in zip(p.sleeves, p.cls) if c == "equity"]].sum(axis=1)
                     off = w[[s for s, o in zip(p.sleeves, p.offshore) if o]].sum(axis=1)
                     assert (eq <= 0.75 + 1e-9).all() and (off <= 0.45 + 1e-9).all()
-                if p.btc is not None and code not in ("R", "S1", "B"):
+                if p.btc is not None:
                     assert (w["bitcoin"] <= p.btc_cap + 1e-9).all()
                 assert np.isfinite(summary(run)["sharpe"])
 
@@ -108,7 +109,7 @@ def test_no_look_ahead(tmp_path):
     d = months.get_loc(pd.Period("2015-12", "M"))
     for pn in PORTFOLIOS:
         p = portfolio(pn)
-        for code in CONTENDERS:
+        for code in CONTENDERS + NEW:
             if not applies(code, pn):
                 continue
             for params in variants(code):
@@ -123,3 +124,35 @@ def test_neighbours():
     assert sorted(neighbours("S1", 0)) == [0, 1, 2]       # threshold 2.5 quarterly: itself, 2.5 none, 5 quarterly
     assert sorted(neighbours("S2", 1)) == [0, 1, 2]
     assert sorted(neighbours("S5", 3)) == [1, 2, 3]
+
+
+def test_round2_trials():
+    from mp.config import CFG2
+    for side, pn in (("sa", "sa_bal"), ("global", "gl_bal")):
+        n = sum(len(variants(c)) for c in CONTENDERS + NEW if applies(c, pn))
+        assert n == CFG2["trials"][side]
+
+
+def test_round2_history_window(tmp_path):
+    pan = build(fake_raw(tmp_path, start="2002-01-02"), "2002-01")
+    assert pan["ZAR"].R["sa_equity"][:"2008-12"].isna().all()
+    for pn in ("gl_cons", "gl_bal", "gl_growth"):
+        p = portfolio(pn)
+        for code in ["B", *CONTENDERS, *NEW]:
+            if applies(code, pn):
+                for params in variants(code):
+                    run = simulate(pan["USD"], p, code, params, "2005-01", "2009-12")
+                    assert len(run.returns) == 60 and np.isfinite(summary(run)["sharpe"])
+                    assert run.weights["bitcoin"].max() == 0
+
+
+def test_brake_halves_equity(panels):
+    from mp.engine import t_demon_brake, _brake
+    p = portfolio("gl_bal")
+    v = View(panels["USD"], p)
+    months = panels["USD"].months
+    d = next(i for i in range(12, len(months)) if _brake(v, i))
+    t, _ = t_demon_brake(v, d, p.strat, months, threshold_pp=5, destination="bonds")
+    eq = p.cls == "equity"
+    assert np.isclose(t[eq].sum(), v.base(d)[eq].sum() / 2)
+    assert np.isclose(t.sum(), 1)

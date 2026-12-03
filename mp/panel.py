@@ -63,11 +63,11 @@ def _spliced(prices: pd.DataFrame, legs: list) -> pd.Series:
     return out.sort_index()
 
 
-def build(raw: Path) -> dict[str, Panel]:
+def build(raw: Path, start: str | None = None) -> dict[str, Panel]:
     prices = pd.read_csv(raw / "prices.csv", index_col=0, parse_dates=True).sort_index()
     rates = pd.read_csv(raw / "rates.csv", index_col=0)
     rates.index = pd.PeriodIndex(rates.index, freq="M")
-    months = pd.period_range(str(CFG["periods"]["data_start"])[:7], CFG["periods"]["holdout"][1], freq="M")
+    months = pd.period_range((start or str(CFG["periods"]["data_start"]))[:7], CFG["periods"]["holdout"][1], freq="M")
     fx_daily = prices[CFG["fx"]["usdzar"]].dropna()
     usdzar = fx_daily.groupby(fx_daily.index.to_period("M")).last().reindex(months)
 

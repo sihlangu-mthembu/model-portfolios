@@ -7,7 +7,7 @@ from dataclasses import dataclass, field
 import numpy as np
 import pandas as pd
 
-from .config import CFG
+from .config import CFG, CFG2
 from .panel import Panel
 
 COST = CFG["mechanics"]["costs_pct_of_traded_value"]
@@ -254,12 +254,102 @@ def s_rand_hedge(v: View, d: int, h, months, window_m: int):
     return w, True
 
 
-STRATEGIES = {"B": s_benchmark, "R": s_never, "S1": s_demon, "S2": s_risk_parity, "S3": s_vol_target,
+# ---------------------------------------------------------------- round 2
+
+def _quarter_end(months, d) -> bool:
+    return months[d].month in (3, 6, 9, 12)
+
+
+def _brake(v: View, d: int) -> bool:
+    j = v.p.main_equity
+    x = v.L[max(0, d - 9):d + 1, j]
+    x = x[~np.isnan(x)]
+    return bool(len(x) >= 6 and not np.isnan(v.L[d, j]) and v.L[d, j] < x.mean())
+
+
+def t_demon_brake(v: View, d: int, h, months, threshold_pp: float, destination: str):
+    t = v.base(d)
+    on = _brake(v, d)
+    if on:
+        eq = v.p.cls == "equity"
+        moved = t[eq].sum() / 2
+        t[eq] /= 2
+        t[v.p.bonds if destination == "bonds" else v.p.cash] += moved
+    changed = d > 0 and on != _brake(v, d - 1)
+    drift = np.abs(h - limits(v.p, t)).max() > threshold_pp / 100
+    return t, bool(drift or changed or _quarter_end(months, d))
+
+
+def _growth_mask(v: View) -> np.ndarray:
+    names = set(CFG2["growth_sleeves"]["sa" if v.p.is_sa else "global"])
+    return np.array([s in names for s in v.p.sleeves])
+
+
+def _overlay_states(v: View, buffer_pct: float) -> np.ndarray:
+    """In/out state of every sleeve at every month-end, from the first month (path-dependent buffer)."""
+    key = ("states", buffer_pct)
+    cache = v.__dict__.setdefault("_cache", {})
+    if key in cache:
+        return cache[key]
+    n, k = v.L.shape
+    state = np.ones((n, k), bool)
+    cur = np.ones(k, bool)
+    b = buffer_pct / 100
+    for t in range(n):
+        x = v.L[max(0, t - 9):t + 1]
+        for j in range(k):
+            c = x[~np.isnan(x[:, j]), j]
+            if len(c) >= 6 and not np.isnan(v.L[t, j]):
+                ratio = v.L[t, j] / c.mean() - 1
+                if cur[j] and ratio < -b:
+                    cur[j] = False
+                elif not cur[j] and ratio > b:
+                    cur[j] = True
+        state[t] = cur
+    cache[key] = state
+    return state
+
+
+def t_trend_overlay(v: View, d: int, h, months, buffer_pct: float):
+    g = _growth_mask(v)
+    st = _overlay_states(v, buffer_pct)
+    out = g & ~st[d]
+    t = v.base(d)
+    t[v.p.cash] += t[out].sum()
+    t[out] = 0
+    changed = d > 0 and bool((st[d][g] != st[d - 1][g]).any())
+    return t, bool(changed or _quarter_end(months, d))
+
+
+def t_core_satellite(v: View, d: int, h, months, satellite: str):
+    sat = s_trend(v, d, h, months, window_m=10)[0] if satellite == "trend10" else \
+        s_dual_momentum(v, d, h, months, lookback_m=12, top_n=3)[0]
+    t = limits(v.p, 0.8 * v.base(d) + 0.2 * limits(v.p, sat))
+    return t, bool(np.abs(h - t).max() > 0.025 or _quarter_end(months, d))
+
+
+def t_low_cost_rp(v: View, d: int, h, months, band_pp: float):
+    t = limits(v.p, s_risk_parity(v, d, h, months, window_m=24)[0])
+    return t, bool(np.abs(h - t).max() > band_pp / 100)
+
+
+def t_low_cost_dm(v: View, d: int, h, months, band_pp: float):
+    t = limits(v.p, s_dual_momentum(v, d, h, months, lookback_m=12, top_n=5)[0])
+    return t, bool(np.abs(h - t).max() > band_pp / 100)
+
+
+STRATEGIES = {"T1": t_demon_brake, "T2": t_trend_overlay, "T3": t_core_satellite,
+              "T4a": t_low_cost_rp, "T4b": t_low_cost_dm,
+              "B": s_benchmark, "R": s_never, "S1": s_demon, "S2": s_risk_parity, "S3": s_vol_target,
               "S4": s_trend, "S5": s_dual_momentum, "S6": s_vol_trend_bear, "S7": s_rand_hedge}
 
 
+def spec(code: str) -> dict:
+    return CFG["strategies"].get(code) or CFG2["strategies"][code]
+
+
 def variants(code: str) -> list[dict]:
-    grid = CFG["strategies"][code].get("grid")
+    grid = spec(code).get("grid")
     if not grid:
         return [{}]
     keys = list(grid)
@@ -267,8 +357,8 @@ def variants(code: str) -> list[dict]:
 
 
 def applies(code: str, pname: str) -> bool:
-    only = CFG["strategies"][code].get("applies_to")
-    return not CFG["strategies"][code].get("live_only") and (only is None or pname in only)
+    only = spec(code).get("applies_to")
+    return not spec(code).get("live_only") and (only is None or pname in only)
 
 
 # ---------------------------------------------------------------- simulator
@@ -280,6 +370,7 @@ class Run:
     turnover: float          # average one-way turnover a year
     costs: float             # average cost a year
     weights: pd.DataFrame    # target or held weights after each month's trade
+    traded: pd.Series = None # whether the strategy traded in that month
 
 
 def simulate(panel: Panel, p: Portfolio, code: str, params: dict, start: str, end: str) -> Run:
@@ -288,7 +379,7 @@ def simulate(panel: Panel, p: Portfolio, code: str, params: dict, start: str, en
     i0, i1 = months.get_loc(pd.Period(start, "M")), months.get_loc(pd.Period(end, "M"))
     fn = STRATEGIES[code]
     h = limits(p, v.base(i0 - 1))
-    rets, held, turn, cost_sum = [], [], 0.0, 0.0
+    rets, held, did, turn, cost_sum = [], [], [], 0.0, 0.0
     for m in range(i0, i1 + 1):
         d = m - 1
         target, trade = fn(v, d, h, months, **params)
@@ -297,6 +388,7 @@ def simulate(panel: Panel, p: Portfolio, code: str, params: dict, start: str, en
         g = (1 + r) / (1 + f) - 1
         v1 = float(h @ (1 + f))
         h1 = h * (1 + f) / v1
+        did.append(bool(trade and target is not None))
         if trade and target is not None:
             target = limits(p, target)
             bad = (target > 1e-12) & np.isnan(v.R[m])
@@ -316,7 +408,7 @@ def simulate(panel: Panel, p: Portfolio, code: str, params: dict, start: str, en
     idx = months[i0:i1 + 1]
     years = len(idx) / 12
     return Run(pd.Series(rets, idx), pd.Series(v.R[i0:i1 + 1, p.cash], idx), turn / years, cost_sum / years,
-               pd.DataFrame(held, idx, p.sleeves))
+               pd.DataFrame(held, idx, p.sleeves), pd.Series(did, idx))
 
 
 # ---------------------------------------------------------------- metrics

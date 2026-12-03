@@ -1,0 +1,69 @@
+name: round2
+# insample: download data from 2002, choose each round-2 strategy's setting on 2010-01..2026-11, commit the choice.
+# history:  run once on untouched 2005-01..2009-12 (global portfolios) with the SAME data snapshot.
+on:
+  workflow_dispatch:
+    inputs:
+      stage:
+        type: choice
+        options: [insample, history]
+        required: true
+      data_run_id:
+        description: "history only: the insample run whose data snapshot to reuse"
+        required: false
+permissions:
+  contents: write
+  actions: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q yfinance pandas numpy scipy pyyaml requests tabulate pytest
+      - name: Mechanics tests (synthetic data)
+        run: PYTHONPATH=. python -m pytest -q tests
+      - name: Download data from 2002
+        if: inputs.stage == 'insample'
+        run: python data/download.py --start 2002-01-01
+      - name: Keep the data snapshot (not committed)
+        if: inputs.stage == 'insample'
+        uses: actions/upload-artifact@v4
+        with:
+          name: market-data-round2
+          path: data/raw
+          retention-days: 90
+      - name: Reuse the insample data snapshot
+        if: inputs.stage == 'history'
+        uses: actions/download-artifact@v4
+        with:
+          name: market-data-round2
+          path: data/raw
+          run-id: ${{ inputs.data_run_id }}
+          github-token: ${{ github.token }}
+      - name: Check the snapshot matches the choice's
+        if: inputs.stage == 'history'
+        run: |
+          python - <<'PY'
+          import json
+          a = json.load(open("results/round2/choice.json"))["data_manifest_sha256"]
+          b = json.load(open("data/raw/manifest.json"))["sha256"]
+          assert a == b, (a, b)
+          print("same data snapshot as the setting choice")
+          PY
+      - name: Run
+        run: PYTHONPATH=. python -m mp.round2 ${{ inputs.stage }}
+      - name: Publish the data manifest (coverage, corrections, hashes; no prices)
+        run: cp data/raw/manifest.json results/round2/data_manifest.json
+      - name: Commit results
+        run: |
+          git config user.name "model-portfolios bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add results
+          git commit -m "Round 2 ${{ inputs.stage }} results (run ${{ github.run_id }})"
+          git push

@@ -16,7 +16,7 @@ import numpy as np
 import pandas as pd
 
 from .config import CFG, ROOT, assert_frozen
-from .engine import applies, portfolio, simulate, summary, variants
+from .engine import applies, portfolio, simulate, spec, summary, variants
 from .panel import build
 from .stats import deflated_sharpe, sharpe_diff_test
 
@@ -49,7 +49,7 @@ def run_all(start: str, end: str):
 
 
 def neighbours(code: str, k: int) -> list[int]:
-    grid = CFG["strategies"][code].get("grid") or {}
+    grid = spec(code).get("grid") or {}
     vs = variants(code)
     me = vs[k]
     out = [k]

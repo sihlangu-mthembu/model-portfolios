@@ -30,7 +30,9 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "data" / "raw"
 CFG = yaml.safe_load((ROOT / "configs" / "prereg.yaml").read_text())
-NEED_FROM, NEED_TO = pd.Period("2008-12", "M"), pd.Period(CFG["periods"]["holdout"][1], "M")
+# Round 1 starts in 2009; round 2 passes --start 2002-01-01 for the untouched 2005-2009 global history.
+START = sys.argv[sys.argv.index("--start") + 1] if "--start" in sys.argv else str(CFG["periods"]["data_start"])
+NEED_FROM, NEED_TO = pd.Period(START[:7], "M") - 1, pd.Period(CFG["periods"]["holdout"][1], "M")
 
 
 def tickers() -> list[str]:
@@ -81,7 +83,7 @@ def yahoo(ts: list[str], log: list) -> pd.DataFrame:
     for t in ts:
         for attempt in range(3):
             try:
-                start = "2008-12-01" if t == "^IRX" else str(CFG["periods"]["data_start"])  # rates need the December 2008 level
+                start = str(NEED_FROM.start_time.date()) if t == "^IRX" else START  # rates need the month before
                 h = yf.download(t, start=start, progress=False, auto_adjust=True)
                 c = h["Close"].squeeze() if len(h) else pd.Series(dtype=float)
                 if isinstance(c, pd.DataFrame):
@@ -179,6 +181,7 @@ def main() -> None:
     prices.drop(columns=["^IRX"], errors="ignore").to_csv(RAW / "prices.csv")
     rates.to_csv(RAW / "rates.csv")
     manifest = {
+        "start": START,
         "downloaded_utc": pd.Timestamp.now("UTC").isoformat(),
         "coverage": {t: {"first": str(prices[t].first_valid_index().date()), "last": str(prices[t].last_valid_index().date())}
                      for t in prices.columns},

@@ -1,0 +1,37 @@
+name: live
+# Weekday paper-trading update: append every new close since the last recorded one and rebuild live/README.md.
+# Two slots: after the US close, and a morning catch-up in case the first is skipped. Runs are append-only.
+on:
+  schedule:
+    - cron: "43 22 * * 1-5"
+    - cron: "17 6 * * 2-6"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: live
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q yfinance pandas numpy scipy pyyaml requests tabulate
+      - name: Download data (not committed)
+        run: python data/download.py --start 2002-01-01 --live
+      - name: Update the books
+        run: PYTHONPATH=. python -m mp.live
+      - name: Commit
+        run: |
+          git config user.name "model-portfolios bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add live
+          git diff --cached --quiet && { echo "no new closes"; exit 0; }
+          git commit -m "Live update $(date -u +%F)"
+          git push

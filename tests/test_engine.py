@@ -15,9 +15,9 @@ STARTS = {"STXILB.JO": "2017-02-01", "STXGOV.JO": "2020-05-07", "CSPROP.JO": "20
           "STXPRO.JO": "2017-02-01", "BTC-USD": "2014-09-17"}
 
 
-def fake_raw(tmp_path, flat=False, seed=1, start="2009-01-02"):
+def fake_raw(tmp_path, flat=False, seed=1, start="2009-01-02", end="2026-11-30"):
     rng = np.random.default_rng(seed)
-    days = pd.bdate_range(start, "2026-11-30")
+    days = pd.bdate_range(start, end)
     from data.download import tickers
     cols = {}
     for t in tickers():
@@ -34,7 +34,7 @@ def fake_raw(tmp_path, flat=False, seed=1, start="2009-01-02"):
     prices = pd.DataFrame(cols)
     prices.index.name = "date"
     prices.to_csv(tmp_path / "prices.csv")
-    months = pd.period_range(pd.Period(start[:7], "M") - 1, "2026-11", freq="M")
+    months = pd.period_range(pd.Period(start[:7], "M") - 1, end[:7], freq="M")
     lvl = 0.0 if flat else 1.0
     rates = pd.DataFrame({"sa_10y": 9.0 * lvl + (0 if flat else rng.normal(0, 0.2, len(months)).cumsum() * 0.1),
                           "sa_3m_tbill": 6.0 * lvl, "us_3m_tbill": 2.0 * lvl}, index=months.astype(str))
@@ -156,3 +156,22 @@ def test_brake_halves_equity(panels):
     eq = p.cls == "equity"
     assert np.isclose(t[eq].sum(), v.base(d)[eq].sum() / 2)
     assert np.isclose(t.sum(), 1)
+
+
+def test_live_book_is_append_only_and_trades_monthly(tmp_path):
+    from mp.live import report, run
+    raw = fake_raw(tmp_path, start="2002-01-02", end="2027-03-31")
+    a, b = tmp_path / "a", tmp_path / "b"
+    run(raw, a, today="2027-01-20")
+    run(raw, a, today="2027-02-15")
+    run(raw, a)
+    run(raw, b)
+    la, lb = pd.read_csv(a / "ledger.csv"), pd.read_csv(b / "ledger.csv")
+    pd.testing.assert_frame_equal(la.sort_values(["book", "date"]).reset_index(drop=True),
+                                  lb.sort_values(["book", "date"]).reset_index(drop=True))
+    tr = pd.read_csv(a / "trades.csv")
+    off = tr[tr.book == "gl_bal:official"]
+    assert set(off.date) == {"2026-12-04", "2027-01-01"}          # inception, then after the December quarter-end
+    assert len(la.book.unique()) == 36 and la.date.min() == "2026-12-04"
+    report(a)
+    assert "Global Balanced" in (a / "README.md").read_text()

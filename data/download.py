@@ -33,6 +33,8 @@ CFG = yaml.safe_load((ROOT / "configs" / "prereg.yaml").read_text())
 # Round 1 starts in 2009; round 2 passes --start 2002-01-01 for the untouched 2005-2009 global history.
 START = sys.argv[sys.argv.index("--start") + 1] if "--start" in sys.argv else str(CFG["periods"]["data_start"])
 NEED_FROM, NEED_TO = pd.Period(START[:7], "M") - 1, pd.Period(CFG["periods"]["holdout"][1], "M")
+if "--live" in sys.argv:            # live paper trading needs rates up to the current month
+    NEED_TO = pd.Timestamp.now("UTC").to_period("M")
 
 
 def tickers() -> list[str]:

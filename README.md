@@ -15,6 +15,8 @@ Built with AI assistance (Claude).
   statistically conclusive. They now run as live shadow portfolios, with a pre-registered review after
   12 months (global) and 24 months (SA). See [results/round2/FINDINGS.md](results/round2/FINDINGS.md).
 
+**Live track record:** [live/README.md](live/README.md), updated every weekday from the close on 4 December 2026.
+
 ## How it works
 
 1. **Pre-registration** ([PREREGISTRATION.md](PREREGISTRATION.md), [configs/prereg.yaml](configs/prereg.yaml)):
@@ -39,5 +41,6 @@ Built with AI assistance (Claude).
 | `mp/tournament.py` | Training, variant choice, shortlist, holdout |
 | `tests/` | Mechanics tests on synthetic data, including a no-look-ahead check |
 | `results/` | Metrics and monthly strategy returns written by the runs |
+| `mp/live.py`, `live/` | Append-only daily paper-trading books, trades and the public performance page |
 
 Reproduce: run the `tournament` workflow with stage `training`, then `holdout` with the training run's id.

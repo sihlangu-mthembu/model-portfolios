@@ -58,6 +58,8 @@ jobs:
           EOF
       - name: Run
         run: PYTHONPATH=. python -m mp.tournament ${{ inputs.stage }}
+      - name: Publish the data manifest (coverage, corrections, hashes; no prices)
+        run: cp data/raw/manifest.json results/data_manifest.json
       - name: Commit results
         run: |
           git config user.name "model-portfolios bot"

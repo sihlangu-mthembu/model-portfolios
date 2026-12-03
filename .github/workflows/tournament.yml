@@ -1,0 +1,67 @@
+name: tournament
+# training: download data, run every variant on 2010-2018, commit the shortlist.
+# holdout:  run once on 2019-01..2026-11 with the SAME data snapshot as the training run.
+on:
+  workflow_dispatch:
+    inputs:
+      stage:
+        type: choice
+        options: [training, holdout]
+        required: true
+      data_run_id:
+        description: "holdout only: the training run whose data snapshot to reuse"
+        required: false
+permissions:
+  contents: write
+  actions: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q yfinance pandas numpy scipy pyyaml requests tabulate pytest
+      - name: Mechanics tests (synthetic data)
+        run: PYTHONPATH=. python -m pytest -q tests
+      - name: Download data
+        if: inputs.stage == 'training'
+        run: python data/download.py
+      - name: Keep the data snapshot (not committed)
+        if: inputs.stage == 'training'
+        uses: actions/upload-artifact@v4
+        with:
+          name: market-data
+          path: data/raw
+          retention-days: 90
+      - name: Reuse the training data snapshot
+        if: inputs.stage == 'holdout'
+        uses: actions/download-artifact@v4
+        with:
+          name: market-data
+          path: data/raw
+          run-id: ${{ inputs.data_run_id }}
+          github-token: ${{ github.token }}
+      - name: Check the snapshot matches the shortlist's
+        if: inputs.stage == 'holdout'
+        run: |
+          python - <<'EOF'
+          import json
+          a = json.load(open("results/shortlist.json"))["data_manifest_sha256"]
+          b = json.load(open("data/raw/manifest.json"))["sha256"]
+          assert a == b, (a, b)
+          print("same data snapshot as training")
+          EOF
+      - name: Run
+        run: PYTHONPATH=. python -m mp.tournament ${{ inputs.stage }}
+      - name: Commit results
+        run: |
+          git config user.name "model-portfolios bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add results
+          git commit -m "Tournament ${{ inputs.stage }} results (run ${{ github.run_id }})"
+          git push

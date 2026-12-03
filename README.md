@@ -6,6 +6,11 @@ managing other people's money in South Africa requires an FSCA licence.
 
 Built with AI assistance (Claude).
 
+## Result so far
+
+No strategy beat the plain quarterly-rebalanced benchmark in training or in the one-time holdout, so
+the live portfolios run the benchmark. See [results/FINDINGS.md](results/FINDINGS.md).
+
 ## How it works
 
 1. **Pre-registration** ([PREREGISTRATION.md](PREREGISTRATION.md), [configs/prereg.yaml](configs/prereg.yaml)):

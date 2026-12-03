@@ -8,8 +8,12 @@ Built with AI assistance (Claude).
 
 ## Result so far
 
-No strategy beat the plain quarterly-rebalanced benchmark in training or in the one-time holdout, so
-the live portfolios run the benchmark. See [results/FINDINGS.md](results/FINDINGS.md).
+- **Round 1:** no strategy beat the plain quarterly-rebalanced benchmark in training or in the one-time
+  holdout, so the live portfolios run the benchmark. See [results/FINDINGS.md](results/FINDINGS.md).
+- **Round 2:** four strategies built openly on round 1's lessons, pre-registered again. All passed a
+  one-time test on untouched 2005–2009 global data, which is dominated by the 2008 crash; none is
+  statistically conclusive. They now run as live shadow portfolios, with a pre-registered review after
+  12 months (global) and 24 months (SA). See [results/round2/FINDINGS.md](results/round2/FINDINGS.md).
 
 ## How it works
 

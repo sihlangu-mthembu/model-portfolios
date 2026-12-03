@@ -1,0 +1,159 @@
+# Machine-readable pre-registration. Mirrors PREREGISTRATION.md; frozen at tag prereg-frozen.
+# Approved by the owner (Sihlangu Mthembu) on 2026-12-03, before any return data was downloaded.
+# Research only, not financial advice. Built with AI assistance (Claude).
+
+version: 1
+approved: 2026-12-03
+
+periods:
+  data_start: 2009-01-01          # first lookbacks use 2009 data
+  training: [2010-01, 2018-12]
+  holdout: [2019-01, 2026-11]     # run once, only after tag shortlist-frozen exists
+
+# ---------------------------------------------------------------- assets
+# Each "sleeve" is one row of the weights table. Multi-ticker sleeves are fixed mixes
+# rebalanced to their inner weights every month at no extra modelled cost.
+sleeves:
+  sa_equity:      {tickers: {STX40.JO: 1.0}, venue: jse, cls: equity}
+  sa_property:    {splice: [[CSPROP.JO, null, 2017-01-31], [STXPRO.JO, 2017-02-01, null]], venue: jse, cls: property}
+  sa_govt_bonds:  {synthetic_until: 2020-05-31, ticker: STXGOV.JO, venue: jse, cls: bonds,
+                   synthetic: {yield: sa_10y, duration: 7}}   # r_m = y_{m-1}/12 - 7 * (y_m - y_{m-1}), yields in decimals
+  sa_ilb:         {tickers: {STXILB.JO: 1.0}, venue: jse, cls: bonds}
+  sa_cash:        {rate: sa_3m_tbill, venue: cash, cls: cash}  # r_m = y_{m-1}/12
+  sa_gold:        {tickers: {GLD.JO: 1.0}, venue: jse, cls: commodity}
+  gl_equity:      {tickers: {SPY: 0.6, EFA: 0.3, EEM: 0.1}, venue: us, cls: equity}
+  ust_short:      {tickers: {SHY: 1.0}, venue: us, cls: bonds}
+  ust_mid:        {tickers: {IEF: 1.0}, venue: us, cls: bonds}
+  ust_long:       {tickers: {TLT: 1.0}, venue: us, cls: bonds}
+  us_tips:        {tickers: {TIP: 1.0}, venue: us, cls: bonds}
+  us_ig:          {tickers: {LQD: 1.0}, venue: us, cls: bonds}
+  us_hy:          {tickers: {HYG: 1.0}, venue: us, cls: bonds}
+  gl_property:    {tickers: {VNQ: 0.5, RWX: 0.5}, venue: us, cls: property}
+  gl_gold:        {tickers: {GLD: 1.0}, venue: us, cls: commodity}
+  gl_commodities: {tickers: {DBC: 1.0}, venue: us, cls: commodity}
+  bitcoin:        {tickers: {BTC-USD: 1.0}, venue: btc, cls: crypto}
+  us_cash:        {rate: us_3m_tbill, venue: cash, cls: cash}  # ^IRX, r_m = y_{m-1}/12
+
+rates:
+  # Tried in order; the first source giving a monthly series that covers 2008-12 onward is used,
+  # and the data manifest records which one. All are the same official SARB / US Treasury rates.
+  sa_10y:
+    - dbnomics: IMF/IFS/M.ZA.FIGB_PA
+    - dbnomics: OECD/MEI/ZAF.IRLTLT01.ST.M
+    - fred: INTGSBZAM193N
+    - fred: IRLTLT01ZAM156N
+  sa_3m_tbill:
+    - dbnomics: IMF/IFS/M.ZA.FITB_PA
+    - fred: INTGSTZAM193N
+    - fred: IR3TIB01ZAM156N      # 3-month interbank, last resort
+  us_3m_tbill:
+    - yahoo: ^IRX                # month-end close, percent a year
+
+fx: {usdzar: ZAR=X}              # rand per dollar; SA portfolios hold US sleeves converted to rand
+
+# ---------------------------------------------------------------- portfolios
+# Weights in percent; every sleeve not listed is 0 but may be used by a strategy (cash always may).
+portfolios:
+  sa_cons:   {currency: ZAR, vol_target: 0.06, cash: sa_cash, main_equity: sa_equity, bonds: sa_govt_bonds,
+              weights: {sa_equity: 22, sa_property: 5, sa_govt_bonds: 33, sa_ilb: 10, sa_cash: 15, sa_gold: 5, gl_equity: 10}}
+  sa_bal:    {currency: ZAR, vol_target: 0.10, cash: sa_cash, main_equity: sa_equity, bonds: sa_govt_bonds,
+              weights: {sa_equity: 35, sa_property: 5, sa_govt_bonds: 18, sa_ilb: 5, sa_cash: 5, sa_gold: 5, gl_equity: 22, ust_mid: 5}}
+  sa_growth: {currency: ZAR, vol_target: 0.14, cash: sa_cash, main_equity: sa_equity, bonds: sa_govt_bonds,
+              weights: {sa_equity: 42, sa_property: 5, sa_govt_bonds: 8, sa_cash: 5, sa_gold: 5, gl_equity: 30, ust_mid: 5}}
+  gl_cons:   {currency: USD, vol_target: 0.06, cash: us_cash, main_equity: gl_equity, bonds: ust_mid,
+              weights: {gl_equity: 25, ust_short: 25, ust_mid: 20, us_tips: 10, us_ig: 10, gl_gold: 5, bitcoin: 2, us_cash: 3}}
+  gl_bal:    {currency: USD, vol_target: 0.10, cash: us_cash, main_equity: gl_equity, bonds: ust_mid,
+              weights: {gl_equity: 48, ust_mid: 15, ust_long: 7, us_tips: 5, us_ig: 8, us_hy: 3, gl_property: 5, gl_gold: 4, gl_commodities: 2, bitcoin: 3}}
+  gl_growth: {currency: USD, vol_target: 0.14, cash: us_cash, main_equity: gl_equity, bonds: ust_mid,
+              weights: {gl_equity: 67, ust_mid: 8, ust_long: 5, us_hy: 3, gl_property: 7, gl_gold: 3, gl_commodities: 2, bitcoin: 5}}
+
+limits:
+  sa:   # Regulation 28, checked at every rebalance; excess goes to the portfolio's cash
+    equity_max: 75          # sa_equity + gl_equity
+    offshore_max: 45        # every venue: us sleeve
+    property_max: 25        # sa_property + gl_property
+    commodity_max: 10       # sa_gold
+  global:
+    bitcoin_max_is_strategic: true   # bitcoin never above 2 / 3 / 5
+  leverage: false
+
+missing_history: >
+  A sleeve is available at a month-end if it has a price (or rate) at that month-end and, for a
+  strategy that needs a lookback, at least min(window, 6) monthly observations. An unavailable
+  sleeve's weight is shared pro rata across the portfolio's other available sleeves.
+
+# ---------------------------------------------------------------- mechanics
+mechanics:
+  decision: last trading day of each month, using data up to that close only
+  execution: >
+    first trading day close of the next month. The month's return is split into the first-day
+    return (old weights) and the rest of the month (new weights). Series without daily data
+    (synthetic SA bonds, rates) get first-day return (1+r_month)^(1/21)-1.
+  volatility: standard deviation of monthly returns over the window, times sqrt(12) (section 4)
+  sharpe: annualised mean monthly excess return over the portfolio's cash sleeve / annualised volatility
+  drawdown: maximum peak-to-trough fall of month-end portfolio value
+  rebalance: strategies B and 1 trade only on their triggers; strategies 2-7 trade to their targets every month
+  risky_sleeves: every sleeve except the portfolio's cash sleeve
+  costs_pct_of_traded_value: {jse: 0.30, us: 0.05, btc: 0.30, cash: 0.0, fx_on_offshore_in_sa: 0.50}
+
+# ---------------------------------------------------------------- strategies
+strategies:
+  B:  {name: Benchmark, rule: strategic weights, rebalance at end of Mar, Jun, Sep, Dec, variants: [{}]}
+  R:  {name: Never rebalance, rule: strategic weights at the start then drift, variants: [{}]}
+  S1:
+    name: Owner's hybrid demon rebalancer
+    rule: rebalance to strategic weights when any sleeve drifts more than threshold pp from target at a month-end, and at quarter-ends if calendar is quarterly
+    grid: {threshold_pp: [2.5, 5, 7.5], calendar: [quarterly, none]}
+    hypothesis: higher Sharpe and smaller maximum drawdown than R at a similar return (reported separately)
+  S2:
+    name: Risk parity
+    rule: risky weights proportional to 1/vol over window, scaled to the strategic risky share; then the whole risky part scaled by min(1, vol_target / trailing vol of that mix); rest in cash
+    grid: {window_m: [12, 24, 36]}
+  S3:
+    name: Volatility targeting
+    rule: strategic risky weights scaled by min(1, vol_target / trailing vol of the strategic portfolio); rest in cash
+    grid: {window_m: [3, 6, 12]}
+  S4:
+    name: Trend filter
+    rule: each risky sleeve keeps its strategic weight while its month-end price is above its trailing average of month-end prices over window; otherwise that weight goes to cash
+    grid: {window_m: [6, 10, 12]}
+  S5:
+    name: Dual momentum
+    rule: rank risky sleeves by lookback total return; hold the top N equally within the strategic risky share, only those whose return beats cash over the same lookback; unfilled slots to cash
+    grid: {lookback_m: [6, 12], top_n: [3, 5]}
+  S6:
+    name: Volatility-scaled trend with a bear switch
+    rule: >
+      trend filter with a 10-month average; surviving sleeves weighted by strategic weight / 12-month vol,
+      scaled to the surviving strategic weight; if main_equity's lookback return is negative, all equity-class
+      weight moves to the portfolio's bonds sleeve
+    grid: {equity_lookback_m: [12, 24]}
+  S7:
+    name: Rand-hedge rule
+    applies_to: [sa_cons, sa_bal, sa_growth]
+    rule: offshore sleeves scaled together so offshore share = strategic offshore + 10 pp while USD/ZAR month-end is above its trailing average, - 10 pp while below (floor 0, cap 45); SA sleeves scaled pro rata to fill
+    grid: {window_m: [6, 12]}
+  S8:
+    name: AI news signal
+    live_only: true
+    rule: daily LLM scores for SA equity, global equity, bonds, gold in [-1, 1]; tilt up to +-5 pp; prompt, model and every score logged; separate shadow portfolio
+
+trials: {sa: 23, global: 21}     # used in the deflated Sharpe ratio
+
+# ---------------------------------------------------------------- selection
+selection:
+  variant_choice: >
+    for each strategy, each variant's neighbourhood is itself plus every variant one grid step away
+    in one dimension; pick the variant whose neighbourhood has the highest median training Sharpe
+    across all its portfolios (ties: the smaller variant index)
+  shortlist:
+    sharpe_margin: 0.05         # mean over portfolios of (Sharpe - benchmark Sharpe) >= 0.05
+    max_drawdown_worse_pp: 5    # in every portfolio, max drawdown no more than 5 pp deeper than the benchmark's
+    max_strategies: 4           # ranked by the mean Sharpe margin
+  holdout_survival: mean Sharpe margin > 0 and the drawdown condition holds in every portfolio
+  holdout_tests: [deflated_sharpe_ratio, ledoit_wolf_2008_hac_sharpe_difference]
+  live: equal blend of survivors' target weights, then limits; benchmark if none survive
+
+live:
+  start_capital: {ZAR: 1000000, USD: 100000}
+  paper_only: true

@@ -6,6 +6,10 @@ on:
     - cron: "43 22 * * 1-5"
     - cron: "17 6 * * 2-6"
   workflow_dispatch:
+    inputs:
+      dry_run_from:
+        description: "rehearsal only: start date for a scratch run that is printed, not committed"
+        required: false
 permissions:
   contents: write
 concurrency:
@@ -25,9 +29,14 @@ jobs:
       - run: pip install -q yfinance pandas numpy scipy pyyaml requests tabulate
       - name: Download data (not committed)
         run: python data/download.py --start 2002-01-01 --live
+      - name: Rehearsal (not committed)
+        if: inputs.dry_run_from != ''
+        run: PYTHONPATH=. python -m mp.live --dry-run-from ${{ inputs.dry_run_from }}
       - name: Update the books
+        if: inputs.dry_run_from == ''
         run: PYTHONPATH=. python -m mp.live
       - name: Commit
+        if: inputs.dry_run_from == ''
         run: |
           git config user.name "model-portfolios bot"
           git config user.email "actions@users.noreply.github.com"

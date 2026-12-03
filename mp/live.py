@@ -219,5 +219,12 @@ def report(out: Path = LIVE) -> None:
 if __name__ == "__main__":
     from .config import assert_frozen
     assert_frozen()
-    print(run())
-    report()
+    if "--dry-run-from" in sys.argv:     # rehearsal on real data into a scratch folder; never committed
+        INCEPTION = sys.argv[sys.argv.index("--dry-run-from") + 1]
+        scratch = Path("/tmp/live-dry-run")
+        print(run(out=scratch))
+        report(scratch)
+        print((scratch / "README.md").read_text())
+    else:
+        print(run())
+        report()

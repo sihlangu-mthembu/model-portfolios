@@ -1,0 +1,209 @@
+{
+ "period": [
+  "2010-01",
+  "2026-11"
+ ],
+ "note": "in-sample: used only to choose settings, not as evidence",
+ "choice": {
+  "T1": {
+   "variant": 0,
+   "params": {
+    "threshold_pp": 2.5,
+    "destination": "bonds"
+   },
+   "label": "T1[threshold_pp=2.5,destination=bonds]",
+   "neighbourhood_median_sharpe": 0.5766153299280082,
+   "in_sample_vs_benchmark": {
+    "sharpe_margin": -0.12128105772380325,
+    "worst_dd_gap_pp": -0.7465870934212027,
+    "dd_ok": true,
+    "by_portfolio": {
+     "sa_cons": {
+      "sharpe_margin": -0.1840102559746358,
+      "dd_gap_pp": -0.187140918681461
+     },
+     "sa_bal": {
+      "sharpe_margin": -0.24145541640853838,
+      "dd_gap_pp": -0.5822958228728803
+     },
+     "sa_growth": {
+      "sharpe_margin": -0.2545799370995096,
+      "dd_gap_pp": -0.7465870934212027
+     },
+     "gl_cons": {
+      "sharpe_margin": -0.025842201182706526,
+      "dd_gap_pp": 0.490704158704669
+     },
+     "gl_bal": {
+      "sharpe_margin": -0.014741308533176456,
+      "dd_gap_pp": 0.9529166581135562
+     },
+     "gl_growth": {
+      "sharpe_margin": -0.00705722714425272,
+      "dd_gap_pp": 1.3422095897889896
+     }
+    }
+   }
+  },
+  "T2": {
+   "variant": 0,
+   "params": {
+    "buffer_pct": 0
+   },
+   "label": "T2[buffer_pct=0]",
+   "neighbourhood_median_sharpe": 0.5785023779494112,
+   "in_sample_vs_benchmark": {
+    "sharpe_margin": -0.091943084263364,
+    "worst_dd_gap_pp": 0.0,
+    "dd_ok": true,
+    "by_portfolio": {
+     "sa_cons": {
+      "sharpe_margin": -0.05460940629837524,
+      "dd_gap_pp": 0.0
+     },
+     "sa_bal": {
+      "sharpe_margin": -0.0746704034784641,
+      "dd_gap_pp": 0.46739703482583383
+     },
+     "sa_growth": {
+      "sharpe_margin": -0.08038629954248616,
+      "dd_gap_pp": 0.18913512334431948
+     },
+     "gl_cons": {
+      "sharpe_margin": -0.10107938610725642,
+      "dd_gap_pp": 4.956364416199177
+     },
+     "gl_bal": {
+      "sharpe_margin": -0.11350808462138051,
+      "dd_gap_pp": 8.207281272644973
+     },
+     "gl_growth": {
+      "sharpe_margin": -0.1274049255322216,
+      "dd_gap_pp": 10.860366126896192
+     }
+    }
+   }
+  },
+  "T3": {
+   "variant": 0,
+   "params": {
+    "satellite": "trend10"
+   },
+   "label": "T3[satellite=trend10]",
+   "neighbourhood_median_sharpe": 0.6639419143252243,
+   "in_sample_vs_benchmark": {
+    "sharpe_margin": -0.0256193482283672,
+    "worst_dd_gap_pp": 0.552326956682414,
+    "dd_ok": true,
+    "by_portfolio": {
+     "sa_cons": {
+      "sharpe_margin": -0.05338785891153919,
+      "dd_gap_pp": 0.552326956682414
+     },
+     "sa_bal": {
+      "sharpe_margin": -0.046501745833217645,
+      "dd_gap_pp": 0.6527828111850709
+     },
+     "sa_growth": {
+      "sharpe_margin": -0.03799217626350915,
+      "dd_gap_pp": 0.8149357405941138
+     },
+     "gl_cons": {
+      "sharpe_margin": -0.0034331498752881995,
+      "dd_gap_pp": 2.5651990202398833
+     },
+     "gl_bal": {
+      "sharpe_margin": -0.007053150310961098,
+      "dd_gap_pp": 3.354339599482259
+     },
+     "gl_growth": {
+      "sharpe_margin": -0.005348008175687924,
+      "dd_gap_pp": 3.6128233096572093
+     }
+    }
+   }
+  },
+  "T4a": {
+   "variant": 0,
+   "params": {
+    "band_pp": 3
+   },
+   "label": "T4a[band_pp=3]",
+   "neighbourhood_median_sharpe": 0.5264232274032071,
+   "in_sample_vs_benchmark": {
+    "sharpe_margin": -0.10524884917052961,
+    "worst_dd_gap_pp": -0.5276556609564942,
+    "dd_ok": true,
+    "by_portfolio": {
+     "sa_cons": {
+      "sharpe_margin": 0.04509835742048246,
+      "dd_gap_pp": -0.5276556609564942
+     },
+     "sa_bal": {
+      "sharpe_margin": -0.05525086802848489,
+      "dd_gap_pp": 0.10614488618708728
+     },
+     "sa_growth": {
+      "sharpe_margin": -0.12961845607650008,
+      "dd_gap_pp": 1.336000208736443
+     },
+     "gl_cons": {
+      "sharpe_margin": -0.16223445702767736,
+      "dd_gap_pp": 5.424587912487333
+     },
+     "gl_bal": {
+      "sharpe_margin": -0.18778104595587086,
+      "dd_gap_pp": 5.3304996543394605
+     },
+     "gl_growth": {
+      "sharpe_margin": -0.1417066253551269,
+      "dd_gap_pp": 7.253704217599166
+     }
+    }
+   }
+  },
+  "T4b": {
+   "variant": 0,
+   "params": {
+    "band_pp": 3
+   },
+   "label": "T4b[band_pp=3]",
+   "neighbourhood_median_sharpe": 0.5443335105815008,
+   "in_sample_vs_benchmark": {
+    "sharpe_margin": -0.06764342495938759,
+    "worst_dd_gap_pp": 0.5696831865605545,
+    "dd_ok": true,
+    "by_portfolio": {
+     "sa_cons": {
+      "sharpe_margin": 0.10655457302953697,
+      "dd_gap_pp": 1.8198382534526658
+     },
+     "sa_bal": {
+      "sharpe_margin": -0.07242064329170894,
+      "dd_gap_pp": 0.5696831865605545
+     },
+     "sa_growth": {
+      "sharpe_margin": -0.11602373585742409,
+      "dd_gap_pp": 1.1850491662564244
+     },
+     "gl_cons": {
+      "sharpe_margin": 0.008836665072676442,
+      "dd_gap_pp": 10.518984192353976
+     },
+     "gl_bal": {
+      "sharpe_margin": -0.1738267632652516,
+      "dd_gap_pp": 11.12156489363425
+     },
+     "gl_growth": {
+      "sharpe_margin": -0.15898064544415436,
+      "dd_gap_pp": 11.993079592223744
+     }
+    }
+   }
+  }
+ },
+ "data_manifest_sha256": {
+  "prices.csv": "46cbef980ed1467e1ff9b4ea68d9eb13b718b00a17eef963d02b53c3cdf73fd6",
+  "rates.csv": "c9dd24c6f1d3dc3d3332d2d22cd298fe0c6ce3763f19d7a8f606b66acae43f7f"
+ }
+}

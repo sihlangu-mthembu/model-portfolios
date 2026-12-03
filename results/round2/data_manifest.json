@@ -1,0 +1,156 @@
+{
+ "start": "2002-01-01",
+ "downloaded_utc": "2026-12-03T20:54:34.788832+00:00",
+ "coverage": {
+  "BTC-USD": {
+   "first": "2014-09-17",
+   "last": "2026-12-03"
+  },
+  "CSPROP.JO": {
+   "first": "2011-05-30",
+   "last": "2026-12-03"
+  },
+  "DBC": {
+   "first": "2006-02-06",
+   "last": "2026-12-03"
+  },
+  "EEM": {
+   "first": "2003-04-14",
+   "last": "2026-12-03"
+  },
+  "EFA": {
+   "first": "2002-01-02",
+   "last": "2026-12-03"
+  },
+  "GLD": {
+   "first": "2004-11-18",
+   "last": "2026-12-03"
+  },
+  "GLD.JO": {
+   "first": "2009-01-02",
+   "last": "2026-12-03"
+  },
+  "HYG": {
+   "first": "2007-04-11",
+   "last": "2026-12-03"
+  },
+  "IEF": {
+   "first": "2002-07-30",
+   "last": "2026-12-03"
+  },
+  "LQD": {
+   "first": "2002-07-30",
+   "last": "2026-12-03"
+  },
+  "RWX": {
+   "first": "2006-12-19",
+   "last": "2026-12-03"
+  },
+  "SHY": {
+   "first": "2002-07-30",
+   "last": "2026-12-03"
+  },
+  "SPY": {
+   "first": "2002-01-02",
+   "last": "2026-12-03"
+  },
+  "STX40.JO": {
+   "first": "2009-01-02",
+   "last": "2026-12-03"
+  },
+  "STXGOV.JO": {
+   "first": "2020-05-07",
+   "last": "2026-12-03"
+  },
+  "STXILB.JO": {
+   "first": "2017-02-23",
+   "last": "2026-12-03"
+  },
+  "STXPRO.JO": {
+   "first": "2017-02-28",
+   "last": "2026-12-03"
+  },
+  "TIP": {
+   "first": "2003-12-05",
+   "last": "2026-12-03"
+  },
+  "TLT": {
+   "first": "2002-07-30",
+   "last": "2026-12-03"
+  },
+  "VNQ": {
+   "first": "2004-09-29",
+   "last": "2026-12-03"
+  },
+  "ZAR=X": {
+   "first": "2003-12-01",
+   "last": "2026-12-03"
+  },
+  "^IRX": {
+   "first": "2001-12-03",
+   "last": "2026-12-03"
+  }
+ },
+ "corrections": [
+  {
+   "ticker": "STX40.JO",
+   "date": "2025-04-25",
+   "fix": "bad print",
+   "days": 1
+  }
+ ],
+ "rates": {
+  "sa_10y": {
+   "sources": [
+    {
+     "source": "dbnomics:IMF/IFS/M.ZA.FIGB_PA",
+     "months_used": 222,
+     "first": "1957-01",
+     "last": "2025-03"
+    }
+   ],
+   "carried_forward_months": 0,
+   "missing_months": []
+  },
+  "sa_3m_tbill": {
+   "sources": [
+    {
+     "source": "dbnomics:IMF/IFS/M.ZA.FITB_PA",
+     "months_used": 280,
+     "first": "1957-01",
+     "last": "2025-03"
+    },
+    {
+     "source": "fred:INTGSTZAM193N",
+     "months_used": 19,
+     "first": "1957-01",
+     "last": "2026-10"
+    },
+    {
+     "source": "fred:IR3TIB01ZAM156N",
+     "months_used": 0,
+     "first": "1980-12",
+     "last": "2026-10"
+    }
+   ],
+   "carried_forward_months": 1,
+   "missing_months": []
+  },
+  "us_3m_tbill": {
+   "sources": [
+    {
+     "source": "yahoo:^IRX",
+     "months_used": 300,
+     "first": "2001-12",
+     "last": "2026-12"
+    }
+   ],
+   "carried_forward_months": 0,
+   "missing_months": []
+  }
+ },
+ "sha256": {
+  "prices.csv": "46cbef980ed1467e1ff9b4ea68d9eb13b718b00a17eef963d02b53c3cdf73fd6",
+  "rates.csv": "c9dd24c6f1d3dc3d3332d2d22cd298fe0c6ce3763f19d7a8f606b66acae43f7f"
+ }
+}

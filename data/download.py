@@ -81,7 +81,8 @@ def yahoo(ts: list[str], log: list) -> pd.DataFrame:
     for t in ts:
         for attempt in range(3):
             try:
-                h = yf.download(t, start=CFG["periods"]["data_start"], progress=False, auto_adjust=True)
+                start = "2008-12-01" if t == "^IRX" else str(CFG["periods"]["data_start"])  # rates need the December 2008 level
+                h = yf.download(t, start=start, progress=False, auto_adjust=True)
                 c = h["Close"].squeeze() if len(h) else pd.Series(dtype=float)
                 if isinstance(c, pd.DataFrame):
                     c = c.iloc[:, 0]
@@ -178,7 +179,7 @@ def main() -> None:
     prices.drop(columns=["^IRX"], errors="ignore").to_csv(RAW / "prices.csv")
     rates.to_csv(RAW / "rates.csv")
     manifest = {
-        "downloaded_utc": pd.Timestamp.utcnow().isoformat(),
+        "downloaded_utc": pd.Timestamp.now("UTC").isoformat(),
         "coverage": {t: {"first": str(prices[t].first_valid_index().date()), "last": str(prices[t].last_valid_index().date())}
                      for t in prices.columns},
         "corrections": log,

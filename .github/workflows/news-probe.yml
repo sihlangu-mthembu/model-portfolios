@@ -1,0 +1,13 @@
+name: news-probe
+# Counts headlines per topic and source. Nothing is scored or saved.
+on: workflow_dispatch
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q pandas requests pyyaml
+      - run: PYTHONPATH=. python -m mp.ai_news --headlines-only

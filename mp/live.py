@@ -114,11 +114,12 @@ def daily_levels(prices: pd.DataFrame, rates: pd.DataFrame, ccy: str, sleeves: l
         daily = daily.fillna(0) if isinstance(daily, pd.Series) else daily
         cols[name] = (1 + daily).cumprod()[:min(lasts)]
     lv = pd.DataFrame(cols)
+    # a day counts only once every sleeve has a close for it (checked before any filling)
+    complete = min(lv[c].last_valid_index() for c in lv.columns)
     # exchange days only (Bitcoin's weekend prices fold into Monday)
     non_btc = [c for c in lv.columns if c != "bitcoin"]
     days = lv[non_btc].dropna(how="all").index
     lv = lv.reindex(lv.index.union(days)).ffill().reindex(days)
-    complete = min(lv[c].last_valid_index() for c in lv.columns)
     lv = lv[:complete]
     for name in sleeves:
         s = CFG["sleeves"][name]
@@ -139,8 +140,11 @@ def run(raw: Path = RAW, out: Path = LIVE, today: str | None = None) -> dict:
     prices = pd.read_csv(raw / "prices.csv", index_col=0, parse_dates=True).sort_index()
     rates = pd.read_csv(raw / "rates.csv", index_col=0)
     rates.index = pd.PeriodIndex(rates.index, freq="M")
-    if today:
-        prices = prices[:today]
+    if today is None:
+        # Only finished sessions: before 22:00 UTC today's JSE or US bar may still be intraday.
+        now = pd.Timestamp.now("UTC")
+        today = str((now if now.hour >= 22 else now - pd.Timedelta(days=1)).date())
+    prices = prices[:today]
     state_path = out / "state.json"
     state = json.loads(state_path.read_text()) if state_path.exists() else {}
     ledger, trades = [], []

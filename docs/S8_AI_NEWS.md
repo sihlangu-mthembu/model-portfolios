@@ -3,11 +3,15 @@
 Round 1 pre-registered strategy 8 as a live-only shadow portfolio: a language model reads each day's
 market headlines, scores SA equity, global equity, bonds and gold from −1 to +1, and weights tilt by up
 to ±5 percentage points; prompt, model and every score are logged. The details below were fixed on
-4 December 2026, **before the first score was generated**. Research only, not financial advice.
+4 December 2026, **before the first score was generated** (the headline fallback was added the same
+morning, after Google News refused the first attempt and still before any score). Research only, not financial advice.
 
-- **Headlines:** titles and links from Google News RSS for five fixed searches (JSE stocks; South
-  Africa bonds and rand; stock market; Treasury yields and the Fed; gold price), published from noon
-  UTC the day before, at most 15 per search. Code: `mp/ai_news.py`.
+- **Headlines:** titles and links for five fixed topics (SA equities; SA bonds and rand; global
+  equities; bonds and interest rates; gold), published from noon UTC the day before, at most 15 per
+  topic. Each topic tries a fixed Google News RSS search first; if Google News refuses (it does refuse
+  GitHub's servers at times), it uses fixed publisher feeds instead (Moneyweb; BusinessTech;
+  MarketWatch and CNBC; CNBC economy; Investing.com commodities). The source used is logged with
+  each score. With fewer than 5 headlines in total there is no score that day. Code: `mp/ai_news.py`.
 - **Model:** a Gemini model on the free tier, chosen once from a fixed preference list and pinned in
   `live/ai_news/model.json`; a change is only made if that model is withdrawn, and is logged.
   Temperature 0, fixed prompt (its hash is logged with every score), JSON answer.

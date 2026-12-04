@@ -164,8 +164,8 @@ def test_live_book_is_append_only_and_trades_monthly(tmp_path):
     a, b = tmp_path / "a", tmp_path / "b"
     run(raw, a, today="2027-01-20")
     run(raw, a, today="2027-02-15")
-    run(raw, a)
-    run(raw, b)
+    run(raw, a, today="2027-03-31")
+    run(raw, b, today="2027-03-31")
     la, lb = pd.read_csv(a / "ledger.csv"), pd.read_csv(b / "ledger.csv")
     pd.testing.assert_frame_equal(la.sort_values(["book", "date"]).reset_index(drop=True),
                                   lb.sort_values(["book", "date"]).reset_index(drop=True))
@@ -199,7 +199,7 @@ def test_ai_book_starts_after_first_usable_score(tmp_path):
     (out / "ai_news").mkdir(parents=True)
     pd.DataFrame({"close_date": ["2026-12-08", "2026-12-09"], "sa_equity": [0.5, -0.5], "global_equity": [0.2, 0.2],
                   "bonds": [0, 0], "gold": [-1, -1]}).to_csv(out / "ai_news" / "scores.csv", index=False)
-    run(raw, out)
+    run(raw, out, today="2027-01-29")
     led = pd.read_csv(out / "ledger.csv")
     s8 = led[led.book == "sa_bal:S8"]
     assert s8.date.min() == "2026-12-09"

@@ -155,7 +155,10 @@ def score(close_date: str) -> dict:
 
 
 def latest_close(raw: Path) -> str:
-    px = pd.read_csv(raw / "prices.csv", index_col=0, parse_dates=True)
+    """Last finished session: before 22:00 UTC today's bar may still be intraday (same rule as mp.live)."""
+    now = pd.Timestamp.now("UTC")
+    cut = (now if now.hour >= 22 else now - pd.Timedelta(days=1)).date()
+    px = pd.read_csv(raw / "prices.csv", index_col=0, parse_dates=True)[:str(cut)]
     return str(px[["SPY", "STX40.JO"]].dropna(how="all").index.max().date())
 
 

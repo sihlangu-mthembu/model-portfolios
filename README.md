@@ -42,5 +42,6 @@ Built with AI assistance (Claude).
 | `tests/` | Mechanics tests on synthetic data, including a no-look-ahead check |
 | `results/` | Metrics and monthly strategy returns written by the runs |
 | `mp/live.py`, `live/` | Append-only daily paper-trading books, trades and the public performance page |
+| `mp/ai_news.py`, `live/ai_news/` | Strategy 8: daily Gemini reading of market headlines, every score and headline logged ([details](docs/S8_AI_NEWS.md)) |
 
 Reproduce: run the `tournament` workflow with stage `training`, then `holdout` with the training run's id.

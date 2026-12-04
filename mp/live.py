@@ -38,7 +38,54 @@ def books() -> dict[str, dict]:
         out[f"{pn}:official"] = {"portfolio": pn, "code": "B", "params": {}, "kind": "official"}
         for code, x in choice.items():
             out[f"{pn}:{code}"] = {"portfolio": pn, "code": code, "params": x["params"], "kind": "shadow"}
+        out[f"{pn}:S8"] = {"portfolio": pn, "code": "S8", "params": {}, "kind": "ai"}
     return out
+
+
+# ---------------------------------------------------------------- strategy 8 (docs/S8_AI_NEWS.md)
+
+AI_GROUPS = {"sa_equity": ["sa_equity"], "global_equity": ["gl_equity"],
+             "bonds": ["sa_govt_bonds", "sa_ilb", "ust_short", "ust_mid", "ust_long", "us_tips", "us_ig"],
+             "gold": ["sa_gold", "gl_gold"]}
+AI_TILT, AI_BAND, AI_MAX_AGE_DAYS = 0.05, 0.01, 4
+
+
+def ai_target(p, score: dict | None) -> np.ndarray:
+    w = p.strat.copy()
+    if score is None:
+        return w
+    names = np.array(p.sleeves)
+    in_group = np.zeros(len(w), bool)
+    net = 0.0
+    for g, members in AI_GROUPS.items():
+        m = np.isin(names, members) & (p.strat > 0)
+        if not m.any():
+            continue
+        delta = AI_TILT * max(-1.0, min(1.0, float(score[g])))
+        w[m] += delta * p.strat[m] / p.strat[m].sum()
+        in_group |= m
+        net += delta
+    rest = ~in_group & (p.strat > 0)
+    if rest.any():
+        w[rest] -= net * p.strat[rest] / p.strat[rest].sum()
+    w = np.clip(w, 0, None)
+    return limits(p, w / w.sum())
+
+
+def ai_scores(out: Path) -> pd.DataFrame:
+    f = out / "ai_news" / "scores.csv"
+    if not f.exists():
+        return pd.DataFrame(columns=["close_date"])
+    s = pd.read_csv(f, parse_dates=["close_date"])
+    return s.sort_values("close_date").drop_duplicates("close_date", keep="first")
+
+
+def ai_score_for(scores: pd.DataFrame, t: pd.Timestamp) -> dict | None:
+    """Latest score labelled before day t, if it is less than AI_MAX_AGE_DAYS old."""
+    s = scores[scores.close_date < t]
+    if s.empty or (t - s.close_date.iloc[-1]).days >= AI_MAX_AGE_DAYS:
+        return None
+    return s.iloc[-1].to_dict()
 
 
 # ---------------------------------------------------------------- daily sleeve levels
@@ -98,6 +145,7 @@ def run(raw: Path = RAW, out: Path = LIVE, today: str | None = None) -> dict:
     state = json.loads(state_path.read_text()) if state_path.exists() else {}
     ledger, trades = [], []
     panel_cache: dict = {}
+    scores = ai_scores(out)
 
     def panel_for(ccy: str, month: pd.Period):
         if str(month) not in panel_cache:
@@ -109,6 +157,9 @@ def run(raw: Path = RAW, out: Path = LIVE, today: str | None = None) -> dict:
         lv = daily_levels(prices, rates, p.ccy, p.sleeves)
         days = lv.index[lv.index >= pd.Timestamp(INCEPTION)]
         st = state.get(bid)
+        if b["kind"] == "ai" and st is None:
+            usable = [t for t in days if ai_score_for(scores, t) is not None]
+            days = days[days >= usable[0]] if usable else days[:0]
         if st is None:
             if not len(days):
                 continue
@@ -117,8 +168,11 @@ def run(raw: Path = RAW, out: Path = LIVE, today: str | None = None) -> dict:
             pan = panel_for(p.ccy, month)
             v = View(pan, p)
             d = len(pan.months) - 1
-            target, _ = STRATEGIES[b["code"]](v, d, p.strat, pan.months, **b["params"])
-            target = limits(p, v.base(d) if target is None else target)
+            if b["kind"] == "ai":
+                target = ai_target(p, ai_score_for(scores, t0))
+            else:
+                target, _ = STRATEGIES[b["code"]](v, d, p.strat, pan.months, **b["params"])
+                target = limits(p, v.base(d) if target is None else target)
             value = START_VALUE[p.ccy] * (1 - float(target @ p.cost))
             trades += _trades(bid, t0, np.zeros_like(target), target, p, "inception")
             st = {"value": value, "weights": target.tolist(), "sleeves": p.sleeves, "last_date": str(t0.date())}
@@ -129,7 +183,9 @@ def run(raw: Path = RAW, out: Path = LIVE, today: str | None = None) -> dict:
         value = st["value"]
         for t in days[days > prev]:
             decision = None
-            if t.to_period("M") != prev.to_period("M"):
+            if b["kind"] == "ai":
+                pass
+            elif t.to_period("M") != prev.to_period("M"):
                 pan = panel_for(p.ccy, t.to_period("M") - 1)
                 d = len(pan.months) - 1
                 decision = STRATEGIES[b["code"]](View(pan, p), d, h, pan.months, **b["params"])
@@ -137,10 +193,15 @@ def run(raw: Path = RAW, out: Path = LIVE, today: str | None = None) -> dict:
             v1 = float(h @ (1 + r))
             h = h * (1 + r) / v1
             value *= v1
+            if b["kind"] == "ai":
+                tgt = ai_target(p, ai_score_for(scores, t))
+                if np.abs(tgt - h).max() > AI_BAND:
+                    decision = (tgt, True)
             if decision is not None and decision[1] and decision[0] is not None:
                 target = limits(p, decision[0])
                 value *= 1 - float(np.abs(target - h) @ p.cost)
-                trades += _trades(bid, t, h, target, p, f"month-end decision {t.to_period('M') - 1}")
+                why = "AI news tilt" if b["kind"] == "ai" else f"month-end decision {t.to_period('M') - 1}"
+                trades += _trades(bid, t, h, target, p, why)
                 h = target
             ledger.append({"date": str(t.date()), "book": bid, "value": value})
             prev = t
@@ -188,7 +249,8 @@ def report(out: Path = LIVE) -> None:
              f"Started at the close on {INCEPTION}. Last close recorded: **{last}**. Updated automatically every weekday.", "",
              "The official portfolios run the quarterly-rebalanced benchmark, because no strategy survived round 1.",
              "Shadow books run the five round-2 strategies with the same costs; see the "
-             "[review rule](../PREREGISTRATION_ROUND2.md).", ""]
+             "[review rule](../PREREGISTRATION_ROUND2.md). Shadow S8 tilts by a Gemini model's daily reading of",
+             "market headlines ([how](../docs/S8_AI_NEWS.md), [every score](ai_news/scores.csv)).", ""]
     rows = []
     for bid, g in led.groupby("book"):
         pn, eng = bid.split(":")
@@ -197,7 +259,7 @@ def report(out: Path = LIVE) -> None:
         start = START_VALUE[ccy]
         dd = float((v / np.maximum.accumulate(np.r_[start, v.values])[1:] - 1).min())
         rows.append({"Portfolio": NAMES[pn], "Book": "Official (benchmark)" if eng == "official" else
-                     f"Shadow {eng}: {CFG2['strategies'][eng]['name']}", "Value": f"{'R' if ccy == 'ZAR' else 'US$'}{v.iloc[-1]:,.0f}",
+                     "Shadow S8: AI news signal" if eng == "S8" else f"Shadow {eng}: {CFG2['strategies'][eng]['name']}", "Value": f"{'R' if ccy == 'ZAR' else 'US$'}{v.iloc[-1]:,.0f}",
                      "Return since start": f"{v.iloc[-1] / start - 1:+.2%}", "Worst drawdown": f"{dd:.2%}",
                      "_o": (list(NAMES).index(pn), eng != "official", eng)})
     tab = pd.DataFrame(rows).sort_values("_o").drop(columns="_o")

@@ -172,6 +172,37 @@ def test_live_book_is_append_only_and_trades_monthly(tmp_path):
     tr = pd.read_csv(a / "trades.csv")
     off = tr[tr.book == "gl_bal:official"]
     assert set(off.date) == {"2026-12-04", "2027-01-01"}          # inception, then after the December quarter-end
-    assert len(la.book.unique()) == 36 and la.date.min() == "2026-12-04"
+    assert len(la.book.unique()) == 36 and la.date.min() == "2026-12-04"      # no AI scores here, so no S8 books
     report(a)
     assert "Global Balanced" in (a / "README.md").read_text()
+
+
+def test_ai_target_tilts_and_stays_valid():
+    from mp.live import ai_target
+    for pn in PORTFOLIOS:
+        p = portfolio(pn)
+        assert np.allclose(ai_target(p, None), p.strat)
+        for sc in ({"sa_equity": 1, "global_equity": 1, "bonds": -1, "gold": 1},
+                   {"sa_equity": -1, "global_equity": -1, "bonds": 1, "gold": -1}):
+            w = ai_target(p, sc)
+            assert np.isclose(w.sum(), 1) and (w >= 0).all()
+            assert np.abs(w - p.strat).max() <= 0.05 + 1e-9 + 0.05   # group tilt plus funding never exceeds 10 pp
+        w = ai_target(p, {"sa_equity": 0, "global_equity": 1, "bonds": 0, "gold": 0})
+        eq = p.sleeves.index("gl_equity")
+        assert w[eq] > p.strat[eq]
+
+
+def test_ai_book_starts_after_first_usable_score(tmp_path):
+    from mp.live import run
+    raw = fake_raw(tmp_path, start="2002-01-02", end="2027-01-29")
+    out = tmp_path / "out"
+    (out / "ai_news").mkdir(parents=True)
+    pd.DataFrame({"close_date": ["2026-12-08", "2026-12-09"], "sa_equity": [0.5, -0.5], "global_equity": [0.2, 0.2],
+                  "bonds": [0, 0], "gold": [-1, -1]}).to_csv(out / "ai_news" / "scores.csv", index=False)
+    run(raw, out)
+    led = pd.read_csv(out / "ledger.csv")
+    s8 = led[led.book == "sa_bal:S8"]
+    assert s8.date.min() == "2026-12-09"
+    tr = pd.read_csv(out / "trades.csv")
+    s8t = tr[tr.book == "sa_bal:S8"]
+    assert set(s8t[s8t.reason == "AI news tilt"].date) >= {"2026-12-10", "2026-12-14"}   # new score, then neutral once 4 days old

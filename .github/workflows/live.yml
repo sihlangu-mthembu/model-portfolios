@@ -29,6 +29,12 @@ jobs:
       - run: pip install -q yfinance pandas numpy scipy pyyaml requests tabulate
       - name: Download data (not committed)
         run: python data/download.py --start 2002-01-01 --live
+      - name: AI news score after the latest close (strategy 8; a failure leaves the AI books neutral)
+        if: inputs.dry_run_from == ''
+        continue-on-error: true
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: PYTHONPATH=. python -m mp.ai_news
       - name: Rehearsal (not committed)
         if: inputs.dry_run_from != ''
         run: PYTHONPATH=. python -m mp.live --dry-run-from ${{ inputs.dry_run_from }}

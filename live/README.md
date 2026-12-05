@@ -13,6 +13,27 @@ market headlines ([how](../docs/S8_AI_NEWS.md), [every score](ai_news/scores.csv
 
 | Portfolio           | Book                                                  | Value     | Return since start   | Worst drawdown   |
 |:--------------------|:------------------------------------------------------|:----------|:---------------------|:-----------------|
+| SA Conservative     | Official (benchmark)                                  | R997,200  | -0.28%               | -0.28%           |
+| SA Conservative     | Shadow S8: AI news signal                             | R997,260  | -0.27%               | -0.27%           |
+| SA Conservative     | Shadow T1: Hybrid demon rebalancer with a crash brake | R997,325  | -0.27%               | -0.27%           |
+| SA Conservative     | Shadow T2: Growth-asset trend overlay with a buffer   | R997,200  | -0.28%               | -0.28%           |
+| SA Conservative     | Shadow T3: Core and satellite                         | R997,590  | -0.24%               | -0.24%           |
+| SA Conservative     | Shadow T4a: Low-cost risk parity                      | R996,948  | -0.31%               | -0.31%           |
+| SA Conservative     | Shadow T4b: Low-cost dual momentum                    | R998,555  | -0.14%               | -0.14%           |
+| SA Balanced         | Official (benchmark)                                  | R996,475  | -0.35%               | -0.35%           |
+| SA Balanced         | Shadow S8: AI news signal                             | R996,523  | -0.35%               | -0.35%           |
+| SA Balanced         | Shadow T1: Hybrid demon rebalancer with a crash brake | R996,750  | -0.32%               | -0.32%           |
+| SA Balanced         | Shadow T2: Growth-asset trend overlay with a buffer   | R996,475  | -0.35%               | -0.35%           |
+| SA Balanced         | Shadow T3: Core and satellite                         | R996,853  | -0.31%               | -0.31%           |
+| SA Balanced         | Shadow T4a: Low-cost risk parity                      | R996,332  | -0.37%               | -0.37%           |
+| SA Balanced         | Shadow T4b: Low-cost dual momentum                    | R998,385  | -0.16%               | -0.16%           |
+| SA Growth           | Official (benchmark)                                  | R996,275  | -0.37%               | -0.37%           |
+| SA Growth           | Shadow S8: AI news signal                             | R996,318  | -0.37%               | -0.37%           |
+| SA Growth           | Shadow T1: Hybrid demon rebalancer with a crash brake | R996,650  | -0.33%               | -0.33%           |
+| SA Growth           | Shadow T2: Growth-asset trend overlay with a buffer   | R996,275  | -0.37%               | -0.37%           |
+| SA Growth           | Shadow T3: Core and satellite                         | R996,635  | -0.34%               | -0.34%           |
+| SA Growth           | Shadow T4a: Low-cost risk parity                      | R996,106  | -0.39%               | -0.39%           |
+| SA Growth           | Shadow T4b: Low-cost dual momentum                    | R998,955  | -0.10%               | -0.10%           |
 | Global Conservative | Official (benchmark)                                  | US$99,946 | -0.05%               | -0.05%           |
 | Global Conservative | Shadow S8: AI news signal                             | US$99,946 | -0.05%               | -0.05%           |
 | Global Conservative | Shadow T1: Hybrid demon rebalancer with a crash brake | US$99,946 | -0.05%               | -0.05%           |
@@ -37,6 +58,9 @@ market headlines ([how](../docs/S8_AI_NEWS.md), [every score](ai_news/scores.csv
 
 ## Official holdings now
 
+- **SA Conservative:** sa_equity 22.0%, sa_property 5.0%, sa_govt_bonds 33.0%, sa_ilb 10.0%, sa_cash 15.0%, sa_gold 5.0%, gl_equity 10.0%
+- **SA Balanced:** sa_equity 35.0%, sa_property 5.0%, sa_govt_bonds 18.0%, sa_ilb 5.0%, sa_cash 5.0%, sa_gold 5.0%, gl_equity 22.0%, ust_mid 5.0%
+- **SA Growth:** sa_equity 42.0%, sa_property 5.0%, sa_govt_bonds 8.0%, sa_cash 5.0%, sa_gold 5.0%, gl_equity 30.0%, ust_mid 5.0%
 - **Global Conservative:** gl_equity 25.0%, ust_short 25.0%, ust_mid 20.0%, us_tips 10.0%, us_ig 10.0%, gl_gold 5.0%, bitcoin 2.0%, us_cash 3.0%
 - **Global Balanced:** gl_equity 48.0%, ust_mid 15.0%, ust_long 7.0%, us_tips 5.0%, us_ig 8.0%, us_hy 3.0%, gl_property 5.0%, gl_gold 4.0%, gl_commodities 2.0%, bitcoin 3.0%
 - **Global Growth:** gl_equity 67.0%, ust_mid 8.0%, ust_long 5.0%, us_hy 3.0%, gl_property 7.0%, gl_gold 3.0%, gl_commodities 2.0%, bitcoin 5.0%
@@ -45,24 +69,6 @@ market headlines ([how](../docs/S8_AI_NEWS.md), [every score](ai_news/scores.csv
 
 | date       | book               | sleeve         |   from |   to | reason    |
 |:-----------|:-------------------|:---------------|-------:|-----:|:----------|
-| 2026-12-04 | gl_cons:official   | gl_equity      |      0 | 0.25 | inception |
-| 2026-12-04 | gl_cons:official   | ust_short      |      0 | 0.25 | inception |
-| 2026-12-04 | gl_cons:official   | ust_mid        |      0 | 0.2  | inception |
-| 2026-12-04 | gl_cons:official   | us_tips        |      0 | 0.1  | inception |
-| 2026-12-04 | gl_cons:official   | us_ig          |      0 | 0.1  | inception |
-| 2026-12-04 | gl_cons:official   | gl_gold        |      0 | 0.05 | inception |
-| 2026-12-04 | gl_cons:official   | bitcoin        |      0 | 0.02 | inception |
-| 2026-12-04 | gl_cons:official   | us_cash        |      0 | 0.03 | inception |
-| 2026-12-04 | gl_bal:official    | gl_equity      |      0 | 0.48 | inception |
-| 2026-12-04 | gl_bal:official    | ust_mid        |      0 | 0.15 | inception |
-| 2026-12-04 | gl_bal:official    | ust_long       |      0 | 0.07 | inception |
-| 2026-12-04 | gl_bal:official    | us_tips        |      0 | 0.05 | inception |
-| 2026-12-04 | gl_bal:official    | us_ig          |      0 | 0.08 | inception |
-| 2026-12-04 | gl_bal:official    | us_hy          |      0 | 0.03 | inception |
-| 2026-12-04 | gl_bal:official    | gl_property    |      0 | 0.05 | inception |
-| 2026-12-04 | gl_bal:official    | gl_gold        |      0 | 0.04 | inception |
-| 2026-12-04 | gl_bal:official    | gl_commodities |      0 | 0.02 | inception |
-| 2026-12-04 | gl_bal:official    | bitcoin        |      0 | 0.03 | inception |
 | 2026-12-04 | gl_growth:official | gl_equity      |      0 | 0.67 | inception |
 | 2026-12-04 | gl_growth:official | ust_mid        |      0 | 0.08 | inception |
 | 2026-12-04 | gl_growth:official | ust_long       |      0 | 0.05 | inception |
@@ -71,6 +77,28 @@ market headlines ([how](../docs/S8_AI_NEWS.md), [every score](ai_news/scores.csv
 | 2026-12-04 | gl_growth:official | gl_gold        |      0 | 0.03 | inception |
 | 2026-12-04 | gl_growth:official | gl_commodities |      0 | 0.02 | inception |
 | 2026-12-04 | gl_growth:official | bitcoin        |      0 | 0.05 | inception |
+| 2026-12-04 | sa_cons:official   | sa_equity      |      0 | 0.22 | inception |
+| 2026-12-04 | sa_cons:official   | sa_property    |      0 | 0.05 | inception |
+| 2026-12-04 | sa_cons:official   | sa_govt_bonds  |      0 | 0.33 | inception |
+| 2026-12-04 | sa_cons:official   | sa_ilb         |      0 | 0.1  | inception |
+| 2026-12-04 | sa_cons:official   | sa_cash        |      0 | 0.15 | inception |
+| 2026-12-04 | sa_cons:official   | sa_gold        |      0 | 0.05 | inception |
+| 2026-12-04 | sa_cons:official   | gl_equity      |      0 | 0.1  | inception |
+| 2026-12-04 | sa_bal:official    | sa_equity      |      0 | 0.35 | inception |
+| 2026-12-04 | sa_bal:official    | sa_property    |      0 | 0.05 | inception |
+| 2026-12-04 | sa_bal:official    | sa_govt_bonds  |      0 | 0.18 | inception |
+| 2026-12-04 | sa_bal:official    | sa_ilb         |      0 | 0.05 | inception |
+| 2026-12-04 | sa_bal:official    | sa_cash        |      0 | 0.05 | inception |
+| 2026-12-04 | sa_bal:official    | sa_gold        |      0 | 0.05 | inception |
+| 2026-12-04 | sa_bal:official    | gl_equity      |      0 | 0.22 | inception |
+| 2026-12-04 | sa_bal:official    | ust_mid        |      0 | 0.05 | inception |
+| 2026-12-04 | sa_growth:official | sa_equity      |      0 | 0.42 | inception |
+| 2026-12-04 | sa_growth:official | sa_property    |      0 | 0.05 | inception |
+| 2026-12-04 | sa_growth:official | sa_govt_bonds  |      0 | 0.08 | inception |
+| 2026-12-04 | sa_growth:official | sa_cash        |      0 | 0.05 | inception |
+| 2026-12-04 | sa_growth:official | sa_gold        |      0 | 0.05 | inception |
+| 2026-12-04 | sa_growth:official | gl_equity      |      0 | 0.3  | inception |
+| 2026-12-04 | sa_growth:official | ust_mid        |      0 | 0.05 | inception |
 
 Shadow settings: T1 = T1[threshold_pp=2.5,destination=bonds]; T2 = T2[buffer_pct=0]; T3 = T3[satellite=trend10]; T4a = T4a[band_pp=3]; T4b = T4b[band_pp=3].
 

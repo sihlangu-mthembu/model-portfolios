@@ -292,3 +292,29 @@ date,book,sleeve,from,to,reason
 2026-12-04,sa_growth:S8,sa_gold,0.000000,0.055000,inception
 2026-12-04,sa_growth:S8,gl_equity,0.000000,0.285000,inception
 2026-12-04,sa_growth:S8,ust_mid,0.000000,0.053846,inception
+2026-12-07,gl_cons:S8,gl_equity,0.233288,0.225000,AI news tilt
+2026-12-07,gl_cons:S8,ust_short,0.253983,0.255769,AI news tilt
+2026-12-07,gl_cons:S8,ust_mid,0.203363,0.204615,AI news tilt
+2026-12-07,gl_cons:S8,us_tips,0.101727,0.102308,AI news tilt
+2026-12-07,gl_cons:S8,us_ig,0.101551,0.102308,AI news tilt
+2026-12-07,gl_cons:S8,gl_gold,0.054939,0.075000,AI news tilt
+2026-12-07,gl_cons:S8,bitcoin,0.021126,0.014000,AI news tilt
+2026-12-07,gl_cons:S8,us_cash,0.030023,0.021000,AI news tilt
+2026-12-07,gl_bal:S8,gl_equity,0.462387,0.455000,AI news tilt
+2026-12-07,gl_bal:S8,ust_mid,0.154762,0.156429,AI news tilt
+2026-12-07,gl_bal:S8,ust_long,0.072258,0.073000,AI news tilt
+2026-12-07,gl_bal:S8,us_tips,0.051610,0.052143,AI news tilt
+2026-12-07,gl_bal:S8,us_ig,0.082434,0.083429,AI news tilt
+2026-12-07,gl_bal:S8,us_hy,0.029988,0.026538,AI news tilt
+2026-12-07,gl_bal:S8,gl_property,0.049974,0.044231,AI news tilt
+2026-12-07,gl_bal:S8,gl_gold,0.045025,0.065000,AI news tilt
+2026-12-07,gl_bal:S8,gl_commodities,0.019820,0.017692,AI news tilt
+2026-12-07,gl_bal:S8,bitcoin,0.031742,0.026538,AI news tilt
+2026-12-07,gl_growth:S8,gl_equity,0.651663,0.645000,AI news tilt
+2026-12-07,gl_growth:S8,ust_mid,0.086465,0.089231,AI news tilt
+2026-12-07,gl_growth:S8,ust_long,0.054068,0.055769,AI news tilt
+2026-12-07,gl_growth:S8,us_hy,0.030004,0.027353,AI news tilt
+2026-12-07,gl_growth:S8,gl_property,0.070001,0.063824,AI news tilt
+2026-12-07,gl_growth:S8,gl_gold,0.035038,0.055000,AI news tilt
+2026-12-07,gl_growth:S8,gl_commodities,0.019830,0.018235,AI news tilt
+2026-12-07,gl_growth:S8,bitcoin,0.052931,0.045588,AI news tilt

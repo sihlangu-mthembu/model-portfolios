@@ -1,0 +1,307 @@
+{
+ "close_date": "2026-12-09",
+ "generated_utc": "2026-12-09T22:44:50.188885+00:00",
+ "model": "gemini-3.1-flash-lite",
+ "prompt_sha": "90a8618bed10",
+ "sa_equity": 0.0,
+ "global_equity": -0.2,
+ "bonds": 0.1,
+ "gold": -0.1,
+ "n_headlines": 46,
+ "rationale": "Global equities face pressure from the Fed's hawkish stance and signals of further rate hikes in 2027. While bond yields have shown some volatility, they have pulled back in certain instances, providing a slight positive signal. Gold remains pressured by the prospect of higher interest rates, while South African equities lack significant local catalysts.",
+ "raw_answer": "{\n  \"sa_equity\": 0,\n  \"global_equity\": -0.2,\n  \"bonds\": 0.1,\n  \"gold\": -0.1,\n  \"rationale\": \"Global equities face pressure from the Fed's hawkish stance and signals of further rate hikes in 2027. While bond yields have shown some volatility, they have pulled back in certain instances, providing a slight positive signal. Gold remains pressured by the prospect of higher interest rates, while South African equities lack significant local catalysts.\"\n}",
+ "sources_used": {
+  "South African equities": "google news",
+  "South African bonds and rand": "google news",
+  "Global equities": "google news",
+  "Bonds and interest rates": "google news",
+  "Gold": "google news"
+ },
+ "headlines": {
+  "South African equities": [
+   {
+    "title": "Gold Fields (JSE:GFI) Adds AUD 3.6 Billion in Cash to Its Northern Star (ASX:NST) Proposal - Kalkine",
+    "source": "Kalkine",
+    "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPcHhkdEd4aUcwTjVhUk1ZdG14VHlYNlhTbm00emR2QmNGblh3cjVmM2ZIME1KSGR5TlhTY1JkYk0ydlZ6WG01VVZhNlZxM0twcDJlZlVKaGJuMlpYRTlIWmotRV9GRDQxYU1ZYnh1bldJa2dhSFZaTUwxZnNPX1lBVWo2MXA4UHVBMlFhTDFLQXJORXRQRlpCeWhfeVR2eEhvMnhHLWdJMC1mM3dSSG13S2lRMDdGUEN3U3c?oc=5",
+    "published": "2026-12-09T05:53:00+00:00"
+   }
+  ],
+  "South African bonds and rand": [],
+  "Global equities": [
+   {
+    "title": "Stock market today: Dow slips, S&P 500 and Nasdaq eke out gains as Fed signals more rate hikes in 2027 - Yahoo Finance",
+    "source": "Yahoo Finance",
+    "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQZWhCT3ptQnpPdjhwNjlYck9QdE5CUnFiMVI2b0FqMzVSSFEzZTY0eUxEb1dDZzJ1dzl2cGI5eUdWdFNWRnFLU1czZm5uZjhPWkl0NGNhakNTUDduUHZWUzV1cFBCZkJabHhLUzhyUFZWMDI3c0ZLUGFmUlRqQzdURkIzcEhXYXk5ZjZKdmlWQWl0ZnY1VEo4R1Y1bUxjNXg1M0xJSHY4eEFsMk1XTm1lYkF5RG9XNHNUaE9Mb296Ri1yQ0tqZU41ZmNTNUVTUUNpYWc?oc=5",
+    "published": "2026-12-09T21:06:45+00:00"
+   },
+   {
+    "title": "Stock Market Today: Warsh Defends Fed Inflation Record After Rate Hike - WSJ",
+    "source": "WSJ",
+    "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE0xOGJGRHBlR3l6cHd2MnlQLXFUbDV5d0t4VmNtSUpjS0h3dTNBNVU1Y1R2djZtaVY0YmdvT2tmRkk3bUpsaGk3VXY5OFZmM2pBWHJFNWw1azJNOWZFZ1FlWFZ1S3p2aHRjUG0zUlFCd0dPNXVnTGVieHdR?oc=5",
+    "published": "2026-12-09T22:00:00+00:00"
+   },
+   {
+    "title": "Fed raises rates, signals two more hikes coming in 2027 despite Trump\u2019s protests - CNBC",
+    "source": "CNBC",
+    "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNMWRvZ0VqdTlycVBIbDU5aWRINjBybmpMQjdnX2kyT29Ncy1uTnU4OEc1Qzh6TUFXUEE3OHdlUGFtV1dLdGhCS0lYdmFXeEdCQzJRVzFIZUFpZE9hRDFHaThQOGo4QWxFSTNwQlhXaTFSaml5T3hOS3pxc2lnYmhiUURzYmJBOEhE0gGOAUFVX3lxTE9tVHE0U1FCMkcya3k4MFVJcnpuekdscklqM2o3ajJVZ1p1YTd3OWxzNy1lXzZoTlFOcWc1Tk5vd2ZZVWpUbC1UVVJ5SlNTNG53Y3RackV4Y2tMYzJOYkF6cXpKbC0xekFpenJXT2pxakJySVZpWktNdDd4ektjaGNWZDZUTlBsb2JZMXFQenc?oc=5",
+    "published": "2026-12-09T20:26:24+00:00"
+   },
+   {
+    "title": "Fed raises interest rates by quarter percentage point, projects at least 2 more hikes next year - Yahoo Finance",
+    "source": "Yahoo Finance",
+    "link": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxQcDhocmpkS3l2dEh3M0tBVzBXMkNmVVNua2VkdTdyR3kwVTYtaEtuSEQzVWhVNTdsZmVJREFodVhZRUFTaC1jVXN1a2NoRTNfR2swVFRyd3NrZlUzWFFseUNpakJsOXBoSXU2TWdQcDdWTXA5OFQ0dVlFaGxPTkRXaUpLQ1ktUG9GQVBIcnAyYkxwMEJxcmxKMWZwenBVWUtNQ0lYRElTcEp0eklHSG9CcGFUZnl5NUpFZkhpbUc0ZGpCNzdZemRaTHFaZzdHNGxVTFhyTS1SU0lpXzBSODBqN0FzOVFhRjN3cFdfVFJzdw?oc=5",
+    "published": "2026-12-09T20:19:00+00:00"
+   },
+   {
+    "title": "Stocks making the biggest moves Wednesday: Micron surges on buyback hopes - CNBC",
+    "source": "CNBC",
+    "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNQk1nc0hJRmxJRkVBc2k0bmpEVjM0WHo3MjJsNlV3NWRQUkhKNG1tSDdLRWxFLTFQSmEtbkZoUW1aYnlmVVc5RndGUUgyRTRrMHFMU2ptOVVtWTB6S1FMMUJiN2xWbjBURU1qNEhIUklHVl95VGxoUmVBWG8tcEs1UzNwbzDSAYoBQVVfeXFMUFAzSVRGdkZoY2xaRDJlMWV5RS1nVnhxMzNUZTBaRVQ4WXp1bkwya1d0eVlNSnJoLU1JZVgzR2RwSHVMVjhYSG55ckZ1bTJmOHEwM3NzSFNHZDJ0M00ySGliLWM3bHE4eGJ0S09ja1FGQ3BwdEdnUlcxdHBGcktNcEJnVmc1OUJUbGJn?oc=5",
+    "published": "2026-12-09T21:46:00+00:00"
+   },
+   {
+    "title": "Stock Market Today, Dec. 9: Micron Jumps as CHIPS Act Buyback Restriction Expires - Yahoo Finance",
+    "source": "Yahoo Finance",
+    "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQNEFDd244UG13YWk1aERWTVI0OWdiSnlfSHp5YUVSRHdIS1ZuMnEyNWZCWGIwUkFoWDdsdXRXajBvYnVYZlBxNGxGUWFLbDBYWGlLYklrb0RQMl9kOHVYVWVyTDNwMW82X3lZcnpudzNrckhMRDQ3Y3BteVRiSkRzSnZZUXNEa2NySGhxM1RJM2RyU3M?oc=5",
+    "published": "2026-12-09T22:09:41+00:00"
+   },
+   {
+    "title": "Fed, Nvidia, Micron? The Stock Market Is Primed for a Festive Twist. - Barron's",
+    "source": "Barron's",
+    "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPZTY3eDFIS0U0NkE4U2UwQmQyZjZWMklycnFCU0FfOUxMZWd1RUpidDhmME1BcVh5NThhYkhYSFJCY3NkQ0JIVC1WejJLeVJFLUR0ZGtUbXdlQjUxZmFCcDFSV3V1NnpFbGFlMkdaNEd6UVFObG5YNTk5eUxYT0RicQ?oc=5",
+    "published": "2026-12-09T15:50:00+00:00"
+   },
+   {
+    "title": "Why 23/5 trading won\u2019t kill the stock market\u2019s most profitable day-trading strategy - MarketWatch",
+    "source": "MarketWatch",
+    "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNcVNuamVBdGRub0lLMG5IMldmOGktcWlXTlh2dWs3NklRb2ZlV05xb3E4UVNvWEttTnRHUEI1cF9oemxWSHAxSmR6eTg1cEVEU1BReVYtTjZCOHdMV2p3ZEFWaVFfQnFIT0xjRUN0eTBHZTA1MUE0c2hjTl9FRXhTcXdEU2tQeTd1UVpVaWFabGFNRl9pTVpRZThTNklWMUJIajM0cUhiT2lOZkJSLTkteG41cW4yQTVvcWRVcGxOUWRMUQ?oc=5",
+    "published": "2026-12-09T22:27:00+00:00"
+   },
+   {
+    "title": "Warren Buffett Wrote That \"Widespread Fear Is Your Friend as an Investor.\" History Says What the Stock Market Did After Its Other 24 Corrections Since 1950. - The Motley Fool",
+    "source": "The Motley Fool",
+    "link": "https://news.google.com/rss/articles/CBMioAJBVV95cUxNaF9ZbUtKRWFmcWIyczJCc3N0bkFMRUdqbDJXTG9Mc3NtM3VOdVdWMzNVMDhhZTd4c1E1Z3l3UWRLdzZDZnBrTDFmVmZQZXZxbnQwa3FIS3NtZzZLOUNNRWRxb21ZX3FZeUxuY2R4NllJME9sR01ndS1wNWpzUUVSYXo1SGlEZzJyRVplQW8tQV96S1g4alNRVndPUEFqeERaNTh0Qlh0aG5zS2lMY3NOdWxicXdTS0pyOWNILVF4VEdVU0lBb0pHeHRURTRCLVFzNGpUQ291Ylg1ZXp2VDk0S2Q1OVJELU81Um1jTEc0R21WMkptbDNvdHhXRVpLVFpHQnM2U0tSQmxTS3JXR1BoTUVYaU91SFZIWUhUS0c3NEQ?oc=5",
+    "published": "2026-12-09T22:23:01+00:00"
+   },
+   {
+    "title": "Nvidia put stocks on shaky ground. The Fed could add to the pressure - CNN",
+    "source": "CNN",
+    "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9CNk12bTRXZlUtN0RMMmgtaTB4Y190MDJtcy0ycUJFdnNiNXRVNnRhRFo5N0lqTWt0S3ZQNXpYVkxianBfYkstTExsUF9IV1dEeXlEdHJoYkJaLUNla181MzZUNWxvNEh6N0xNaw?oc=5",
+    "published": "2026-12-08T19:05:00+00:00"
+   },
+   {
+    "title": "33 Undervalued Stocks to Buy for 2027 - Morningstar",
+    "source": "Morningstar",
+    "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9sMzVuazBfQTk5eG1CZE5qcnBwMl9UR3ZtZ2Vrc0RacUE2LTBmd2hNT0hwTUI2VC1YZUxTZ2hGUWtQZGM2ZTN6bHRaUHo3ZTdobTZrcGFvZWZXUG03TlZOaGUxY25MbWNfQXdSTlRaV3NqbTA?oc=5",
+    "published": "2026-12-09T11:44:17+00:00"
+   },
+   {
+    "title": "Dow Jones Futures: Nvidia 10-Q Filing, Broadcom Earnings In Focus After Stocks Rally Off Fed Lows - Investor's Business Daily",
+    "source": "Investor's Business Daily",
+    "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPaFZ2cnQ1dlY2QzZSNFJoSVFpVzNkQ3RzbXY3VmtKYjNqaU54dTNoYU5GVE9yOEs5UUdVZ3lhS3R2SXJReWxqLTFXTHJZTFlaam55RWE5TVZFQXlUcmtOeERfa0xFeUJ4R2sxLUs3RDBvRG9saGFfd3RPX1JwSDVzdlc2WkVuMUx4RXBxU1VJMDlVWE5zS2VNVnY3RjdNZUduVWpSZXFxMkRwODhnNDRWUERxdko5RTZOVDBoWUk1Tkl5WHZjby1B?oc=5",
+    "published": "2026-12-09T21:36:00+00:00"
+   },
+   {
+    "title": "Stock Market Today: Nasdaq Reverses Higher As U.S. Shutdown Looms; Nvidia 10-Q On Watch - Investor's Business Daily",
+    "source": "Investor's Business Daily",
+    "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPblQ4MWl5MGpQOHRfLUNSeFR3ODNLZ0hZVnhyeWt0WmxhV0RmYUl3MWdXQnpzREFIVVhxSU9YbFJVY194YzlwR2Zrd2F1b185NC1xWjF3TENXX1d1YmlfcHhvT1RPblNsVEoyQ3NyVDFrd29nYUFvMEhuQ1F5RkktYlUxTmhrWVFDU0xtNm40VzhlOTRwSXFKX3oyMV8xcXJyRUJubXkxSTd2eUtmZHk0OVVmNlJLUXM?oc=5",
+    "published": "2026-12-09T21:40:00+00:00"
+   },
+   {
+    "title": "Stocks Fall as Fed Hikes and Signals More to Come: Markets Wrap - Bloomberg",
+    "source": "Bloomberg",
+    "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOcVg1NDdHUlE5TlFVZ3VmbFIySHQycGUwN2ZEdlRrNEVjZEpmNUhqbFRWeUlCQWZMU3RCNC1uM0IxdTVGNzF5X1dybGJNNWhiVURDODdSMzVDbHQtSHRjczF3WG5pdkVDUGV4cUJRa05ONllLZDB3RVNOdHpSLTdLelEtN3ZyMFQ2cV84Z1VIWHo5U0JT?oc=5",
+    "published": "2026-12-09T21:59:11+00:00"
+   },
+   {
+    "title": "US Stock Market Today: S&P 500 Futures Slip As Traders Brace For Fed Hike - Yahoo Finance",
+    "source": "Yahoo Finance",
+    "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNYm52RlJ0WWZIT3dBbHI3NTBHbHhzam5SMFhWT3dtTE9JY0h3WWRPclk0ZTEySjNFbXNlUUlEWkI0ZFJKTkQ1emJsVmt4M3lrVnNxX29oWDdHUWY2UW1VM2ZmcnVCUElZVnYzSmk5ejVZTVRTZUN6X08zZTA5SUxPM2dCUGVYaHJsRjdHVnd1dzJsUQ?oc=5",
+    "published": "2026-12-09T13:13:35+00:00"
+   }
+  ],
+  "Bonds and interest rates": [
+   {
+    "title": "10-year Treasury yield falls as investors bet more hikes from the Fed will knock out inflation - CNBC",
+    "source": "CNBC",
+    "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9fbTRwMFNJLS1nTTNFYndmR0h4eF9PVC1hN0ZjUkR4T2FibUVnYWg0TUF2MUgxVFVLSzZDcmJmZnB2emdtTVRKOGZrT00tOTVKYWszMHB6bFpNNTY3RGRxLTAtRnpwSmlxSW5TSG1PQdIBdEFVX3lxTE9CMDFPZVIweURvTWpRSXBwZ0V0NkRYdnZGeG1SMFh5Wl92NUFHSXphcTg0VXB4MDlwSnBhLWRwZ2tENkhHa2RZLVh2RGcwSU9kdk5fNnJYNVFVRUFvN25wbVNyRjNqOVcyQTFsVzQ4TXRkbHo0?oc=5",
+    "published": "2026-12-09T09:48:57+00:00"
+   },
+   {
+    "title": "U.S. Treasury Yields Choppy After Fed Rate Hike - WSJ",
+    "source": "WSJ",
+    "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNdU5VV2diQXRWNmFXUHZZZnZLUEJXU1dKMUlWcVAzUHB4eDlibTNSb0ptdDFvOGI1UjVrejRtMlc0UEM2Z2tGVEpVWGVUYVNWNXVDMUFIRy1nM282MDZnRVp1SE1INHJtSnJmWTh3Q0VZSGtaT3NSbHR4M3UxMFphbV8wUEEyZUk2NXB1Z2JvV2FkV3FtdDJJZ2Z3ckdlb01zM0xjaDYtZVRhQkVueFo4al8xdUVvaXpWX0UyanA5NENyZEVkRGVvUFZvaWpqcGc2bnc?oc=5",
+    "published": "2026-12-09T20:22:00+00:00"
+   },
+   {
+    "title": "U.S. Treasury Yields Rise Ahead of Fed Decision; Eurozone Bond Yields Fall - WSJ",
+    "source": "WSJ",
+    "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNX3lZOE1YMW9MeFZPOVp3QTU2YnE4R1JoUHBGRzU2ZnpQSEMzY084Qkw0NWNCak4tVV9ZVUg0RFYyZGQxV1NhV1dMbThFeDc4RkRIcGhpaE1fY1Y1amlTWVVjQ1NYMXQzZld5Mk5QQW9UUzhSUXJnUEFYdDRjOFFUNjZSTUg3UjhKNkhtRzVEZ3ZtVFJhZEt3dGQwOG5HdlNFN280LVhJd2hHNHJHU1VDMHJKOWJnaEpMMlF0MWhOT19ZMHRTY0lXTUdDR3RJQ0FvMWNGdGdxSlU?oc=5",
+    "published": "2026-12-08T21:53:00+00:00"
+   },
+   {
+    "title": "Fed unanimously raises rates; Treasury yields pull back - Yahoo Finance",
+    "source": "Yahoo Finance",
+    "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQYXV0enZIZDVXUW92REREdWRhVXJJSXh1OEtFZ1hlMG1OUUpFUVF1aEhZWHQ1bUQ2WUozWndrM0hLendReTZjLTFyQlpDdHRweGVXOTd4Rk1xVlYzajd0MFdndk9RbFpWZDZFNnVNMlhmQkZkbFJTN3FYOEQ2NE1oZkFEQlhrWnJadzhWZjcyX2l6cFhvOTNEWlpDWEZKSzVpWnc?oc=5",
+    "published": "2026-12-09T21:07:41+00:00"
+   },
+   {
+    "title": "VIEW Fed unanimously raises rates by a quarter-point - Reuters",
+    "source": "Reuters",
+    "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPYm1zeERaeTgxcy1oSkRKMVhxRGlVYlBiOFVJZUpuM2VzWWRreW9xZnc2VUpudnExUHpRV2lrd3cwNHUzZUdfaUdmai1qMkNSS2dDTDdTRkR5M0RfcUR1UGdnNDA1X05IVm1zWnVRYVhzSDdic2htVVlYSWlRaE9PdFVTdDVFWU9PVU5pVVl0Uk51bk5zXzg3ajNmaw?oc=5",
+    "published": "2026-12-09T19:29:41+00:00"
+   },
+   {
+    "title": "Fed Rate Decision: Inflation, Treasury Yields, And The Road Ahead (US10Y) - Seeking Alpha",
+    "source": "Seeking Alpha",
+    "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQZzF0MkpoeTNSczgyTjBMQjFaZU9jNTNId2l6aG5UZV9wdmRfOUNEeVQzQ29FdTQzcW1CeHc5SENMcEZVTjR3X1pqRzJmVFJRZkxfV1VVYjQtYUdkdnd1RlJRVmpKQTJGLVBuV2l2c0hhSUh6V3FDWEZ5U3ZQQlJYbUE4M29IVmhaQWxHb1JJaHhpRW5jZGhkZGI2VGg2YnM5?oc=5",
+    "published": "2026-12-09T17:45:56+00:00"
+   },
+   {
+    "title": "US stocks and Treasury yields fall after Fed raises rates to 4.25% \u2014 and warns more hikes are ahead in 2027 - MoneyWise.com",
+    "source": "MoneyWise.com",
+    "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOZnJpcHlWV1RUNF8tRjgzVm04Q0N6OEpEU1R5TlpwRGhLZ2hubnlXZHJSaXJjUE5LQjloYnZBRXVvc0FJOWpjWGtWb1oxSzFQLWlXVW5RelhTNTdjMlVGbDNXeThOMUtXZ05pckhyTkFOSUtubVF3SktwVUFybWRhYmJn?oc=5",
+    "published": "2026-12-09T21:35:06+00:00"
+   },
+   {
+    "title": "Short-term U.S. Treasury yields turn higher as Fed signals more rate hikes in 2027 - Investing.com",
+    "source": "Investing.com",
+    "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQTWl2TG5VTGdlV01yU25jRy1kbzhwdUduWkdrMURSbndaRmcyeHVadUpFM3NMNDVMMklOUDNTZExadURlOXBUY0UzeWFEX1hCRGs0ZGJpMG4wTm9tYXE1T2NlWHhHLVdMOHRFODJMeERuWVNlYm9jZXNKZnJqbzMtNjVESW95dDJHTGdGY0ZFdjRfUTBFZ3BUR0hWVWctZUVDNDZkMzFMVFZyQQ?oc=5",
+    "published": "2026-12-09T20:16:42+00:00"
+   },
+   {
+    "title": "Fed unanimously raises rates; stocks, Treasury yields pull back - TradingView",
+    "source": "TradingView",
+    "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPcFNoQkZNSUNXQjhCTXUzS1VOdWt6T1FwcERRbHJsVWV3VjRpZVhsNUdxOU5hOWtucWRLU18wMUhzZHVyTVBqVGhXTklSY29rZFNaMllnSEdZc2pCVExWMzJQMXRXV1lNWnBQcFpRWnZMa1J4NHlfYkNkU3ZvdUQzbHFETEFLdV9aMjhZRFZ3cjJ2TkYxR05YdHlQdGFpVkh1UEhRdkJyRGpVTnJ3Rk5faGR6MGFvWjBRXzVmUF8wQjRhNThRUUYxMExsMA?oc=5",
+    "published": "2026-12-09T21:03:25+00:00"
+   },
+   {
+    "title": "US stocks and yields fall; Fed hikes, signals more rate increases - Yahoo Finance",
+    "source": "Yahoo Finance",
+    "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNVmlUNkh2UVg0YmZtNENkNVYzVl9JU0M1cmdwRVFWY05SRmpHYkw3bHNDNmJfZ3RJcV9YcmJlVXV2eVVSdUtHQjRWOGJpR2VRZUpmVHpJekZJY3F1aU1OQTNXbmxTQkp0QmhVRzQ4MzJOSy1YcTFDZkpJaHpLYTFyYzJadWxYZVFGLXVmdmdkUzVRZlotdmFiV29QVmhxc3YzMkE?oc=5",
+    "published": "2026-12-09T20:32:44+00:00"
+   },
+   {
+    "title": "US Equity Indexes Mixed; Treasury Yields Fall as Fed Signals Additional 2027 Rate Increases - marketscreener.com",
+    "source": "marketscreener.com",
+    "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxNRUlRSzhxaUVyMkxFMjJWUTNoNTJ2b05wYnlyblFLODBXVlpDaWhyNjU5Z0hHS2RzWkVXdGtjR2t3WlIwUHRpQUN4Ql9oWlQzcmVJTVFTNko5ckpQdmFnMWg3ODJZbVZzREVwTGFTSmRBQXdLVVJXT1JIcFpFRm4wS1FhWmh2Vl9LSmlRSE9XYVFYVndNeEcybXVpdmVKd2lpbmRSakpTQlJ3eUlCb3d3S2R6TmFFeWhNYTFYejZ5N2RBc3FSei1MMGxUbE9MWnktZkpsVlhhYm15VTg?oc=5",
+    "published": "2026-12-09T22:28:25+00:00"
+   },
+   {
+    "title": "U.S. Treasury Yields Fall Ahead of Expected Fed Rate Hike -- Update - marketscreener.com",
+    "source": "marketscreener.com",
+    "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPTjk2R3lXM1RFdGpFeGo3RFhCTXJKa3JJX2daWFJ3NC1OaHRrSngyankyTjloZms5cng1MFQ1dUEtVlFGVEhDT1hpMi11UWJ4aERFWUVPYkpxTklUY0h4Si16Y2tqTFk1VEo2YVEzeEV0SE03dXdyR0MyWlllVDU0VVFaMGh2UGZXQmQzdkxrdTVtOU5sd1RwWlZCelpxYjF3bVRNeHFiZ0ltZEtzU2lzTFJQeVA3NEk?oc=5",
+    "published": "2026-12-09T09:27:39+00:00"
+   },
+   {
+    "title": "10-Year Treasury Yield Falls Below 5%: Can Bitcoin and Stocks Recover? - Coinpaper",
+    "source": "Coinpaper",
+    "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPblJrTEFncUVOZk1JTllQb3JEUzBLMDNZU3NVdmFOYjRZaEVBZVExcmRVOVZkbnlQenhYclZLYVJCeW9WdTMwbUZPTWpVZVliOVdXMkFnQkdFeXExMnlLYzE4bnp6LXhPVGNuX09qdHpTNEVZdk9ieDFZR0tRc3k4N1Z2OVZXXzRxRzM1TGtmb1JUMGd2Z0ZCZV9Tcw?oc=5",
+    "published": "2026-12-09T21:53:42+00:00"
+   },
+   {
+    "title": "INSTANT VIEW-Fed unanimously raises rates; Treasury yields pull back - www.marketscreener.com",
+    "source": "www.marketscreener.com",
+    "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQVGE5Sm92UjlIeExmSVFEVjNCbWFJQUpMZEJncFhWS2w0OXpybllfWEhZaFJtU3VkaXhzLVpMV0NLWkt1RFVDVDdXanFTd0JKMWJXOV9UZGhKc1RlZVNoX092U243cmU5Vl9wclc1SnVyV0xYTHJhTE0xWlI1TzMxUW9pWG5UeGJ1cTdmXzhTYVRoN0ZzbjZOOWppNWUzZzhpbmE3VXZGSkxyZDVHR3BPbEtfQ2dSM1piN0YzVA?oc=5",
+    "published": "2026-12-09T19:41:26+00:00"
+   },
+   {
+    "title": "How the Fed rate hike can affect mortgages and affordable lenders to help you save - CNBC",
+    "source": "CNBC",
+    "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9USklFRlIzWVZ1b09pZkZFcExQMEZ4UmEwZjYwODYtQkJYanlFMF8tTWNxSjIwVGktSlVVYmtZRWJwWGJyOWxrU3V4Wi1tYTh4OFZ0bUNQcHJZb2xzNHZsdmZBbk4zUmlPTGZFcnQ5NDMtWnozZWfSAXtBVV95cUxNbTI0NWRzWHo1ZmQzR2lHUlltOGdYYURjbjRaSmIxWEFuUEtDYzlhVEVkRER3NmRiY0F6dXE4aWVvNjJxanVLakF2WDhxaC1aak5aV05UZDhEUEtZTkY3UnNjMk9IY012d0lDbER0NUxXRmNVdHlFTUo0WUU?oc=5",
+    "published": "2026-12-09T15:28:26+00:00"
+   }
+  ],
+  "Gold": [
+   {
+    "title": "Fed Could Trigger Gold Price Rally Even If Interest Rates Rise, Analysts Say - Forbes",
+    "source": "Forbes",
+    "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNRGFWSEFwd3hRdHZtaEFhVjVHQWVnTkkyZnB0U2kyMm5FZHQ4Yk1kenVxai1SVmxOQXlObDJOME5lMHVTYmszeldJZC1mMnJ2LTI5a0dmY0gzRkxhYW5XdnVMcG9JMk9oMkVjRHJvcUpJNXM0Yml1ekE1YWdtTUp0UWlxZEtJTlNBZG0yTUJHN05MaTI4MUNrMTd4SXdIbnJRTnlpOUtDTnN3QQ?oc=5",
+    "published": "2026-12-09T15:40:02+00:00"
+   },
+   {
+    "title": "Gold prices have plunged 30%. Is now the time to buy the dip? - USA Today",
+    "source": "USA Today",
+    "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQenM4ZVpVdm84Ni01dUZydWRLZ3VmbVozM1ZTcHU4ekpNR1VPbkQ1dEhWTjZNU0xrLWNQWGd3MDNuMnNKZFA1cEh4dWxmUTNzLW4yTVN4VV9FT1JHX2tVR2pzVFRLVHBZQ3JJb2JkSEJQOEhyTGRfaUN4bXF5WlRUMFdUYktXSGNCeXJmVE0wUWJpQkdZbVNMUVRmZ2hIN0Zyc0dTTGpVRFk?oc=5",
+    "published": "2026-12-08T15:03:00+00:00"
+   },
+   {
+    "title": "Gold price pushes above $3,800 as US existing home sales drops 6.2% in November - Kitco",
+    "source": "Kitco",
+    "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNN25KdG50bVp4SFdSMENRU1NzV1Y0VHBFUk43d2JtM1R4UFF2bWtsclVSOU1BOUpQeEcxSG9Xd0hJdzU4ZFZsVHJCaml2RmJQal9lRXdELUdYOU84V3pnZjQ5UkpLX19lWHRCazhCdlkzOEJmMWJaZ29GZWdEQWlHQ3VPYlJCNlljUXlvbkZ1dDRVMGVScThQQjY4ekU1VVhtMTdkbU1kZnJrWWs3eDNSOHFYT0t3Zw?oc=5",
+    "published": "2026-12-09T15:01:43+00:00"
+   },
+   {
+    "title": "Gold price today, Wednesday, December 9, 2026: Gold prices open lower ahead of widely expected Fed decision - Yahoo Finance",
+    "source": "Yahoo Finance",
+    "link": "https://news.google.com/rss/articles/CBMiiwJBVV95cUxPUlNGNURudXhTYWhiUzVXRXZ5YXVtMFhYVmNiREJRUkgwaGNkVjJNNUE5WG1UMEdPNUszSWtpNkZjZFVMdmR3OWlYeUFxbkxLa1ZsdzBJR1daQUFoNUkxVTJLS3hPRnJsUThMdUZCVHl3Y2hTTnA2aDk2cXNoYllPQWVzbGd1VXlvUTJkV2lvNHU3cVN0Z2xwektPeGlVZjRPRzU1UFVNMUU1U25ZYkpmUEJ3QUpyUFRZY01VU2w0eVp2enYzc25OSzFfbG9qMFd3dVNmbHpER2xCT2tRY2N6UFpEZEFJN1hKSk4xUms3VFVoZ2FWVHBBRWp6Y2trbzVTdXlubVUwQmNxb2c?oc=5",
+    "published": "2026-12-09T12:19:59+00:00"
+   },
+   {
+    "title": "Gold price in India: Rates on December 9 - FXStreet",
+    "source": "FXStreet",
+    "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNRjRLczJzSVp3X3JSUVA4UnoxSnVDZ3F4ZlJqQnE4c01UQmxvNHk0R2VUY0toVmFEejRqbEl4UmtzeWt0Q3E0U0ZMYXl6cVN4V05xN212SjZpZHpaR2RVbmRyMGs1RG9tT2JYS0JUM3g3VWFaMi1lMU1wYkpST0h0UHZTSlROQWFYWE41Z2ZYMWh0dVpCLXpxdV9lUFdaNDY4MnFSMFF3?oc=5",
+    "published": "2026-12-09T04:35:33+00:00"
+   },
+   {
+    "title": "Gold And Silver Rates Updates On December 9: Gold, Silver Prices Fall Ahead Of US Fed Outcome; Check 18K, 22K, 24K Gold Prices In Metro Cities - NDTV Profit",
+    "source": "NDTV Profit",
+    "link": "https://news.google.com/rss/articles/CBMilgJBVV95cUxQWmpKeGlGdk45NEsyS0dTRy1mcTlDR3AtZ2hCYTJlXzg3NUZvelJlRGdTX19DOVRWV0ZYNXBKRE5lRU5tLUF5MVJLRURXT0w1ZXp6T24zSEVxRUxNdGRvdG43Z0FxaWVUdGZIWERzV2xNbTUtSnZnUmstdkJ3eHh2VmNveFBiYVpNWHluVXNhZ2VoYm5veXYwaHd6Q3NIcUlnWmZ6SWlUZm5hVHA3T051bjBQUm1mRWN3SWZkZk40Vk1McFBQTVM0Z2g2S084RVA3cG9Pc1JGZ2NvN2ZTbzFFb0ZZaHdoRlg4RzR1WFVITGt5UGRkbURqLVAzYUVZR2RqNFZjU2dFa0dNNUdOZVZVTkZXWkV1Z9IBngJBVV95cUxQLWR0aFVCV0gyeFVNUDZMU1FjVFMxUV9iOWlvMVBqcEVTeWRfQ3R2R1ZhVnRQWnoySkFFZms5S2w0MmZocE92SXRYVVpJdDVPek9ZNWEzUzFtREVNMXlvdjhZalBTZ3piRE9Oeld6VHBiMEdUdmRlcTR4Q0ppc2cwaTFxSEdDaXFKdjg3ZnB0NnlDcjNubXBLRVlTM3JFdmFHTGdhclJWY24xRTQzRFdRa2w0RUx0TDA1MW1UOWhsX0xpV1hFX1FSeHY1SDhqaGFNX1FwNkVmdDFyaTk1UVViMjZaWkZvemFPaU5LV1A4NnNYTzhLQ2RQNTVsZ205R3ExWnJINDdQU3J4eFJHYzI0Y3laUzRXZTBFcGloLWV3?oc=5",
+    "published": "2026-12-09T17:49:00+00:00"
+   },
+   {
+    "title": "Current price of gold as of December 9, 2026 - Fortune",
+    "source": "Fortune",
+    "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9TM3JxMjR6NUNneWVYeXhHTFRTeFJFdWxvVGJidHJIdnRVeDFfM1dzR3V3XzlUN0RCMUtjaGhlY3VMZlpPZHRIMFFiOTQzUnRKUHhma04ybjhuR0h5WVFpT1JWZDFXdDlEaExFLUNn?oc=5",
+    "published": "2026-12-09T14:08:00+00:00"
+   },
+   {
+    "title": "Gold Price Forecast: Gold Rebounds as Treasury Yields Ease - FXEmpire",
+    "source": "FXEmpire",
+    "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQUVdjb1RpWF9uREEya0hOVUx6VHhfRnJxWVlxMEpERjhIY25yQU9YbDdabEhESGtZVUZ2NGJVWWtnRDVadENvMHo1X1RDRGJyN0hmUjRBbi1zNERXZjFuY3Fud3ZRUDltMHAyODNVWjJpTTlkWloyZ0QtSjk5NmNIN1hRS0d0YkZHVmt5Y19TVWpwSHRCUGVLel9HYlh2dUttOWdtV21lNDZuenFH?oc=5",
+    "published": "2026-12-09T22:36:49+00:00"
+   },
+   {
+    "title": "Gold price nears $3,800 as Fed decision puts 2027 rates in focus - FXStreet",
+    "source": "FXStreet",
+    "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPZlppenl5UHhaN2sxRGRHeFpDUWpKYmtqY3pUWGlpZnlRcXB4VWMwWGhlbWlQMjhPY0tDUWVSZFRlQ2dhR252TWxheFNQM205d2Y5TV9JNzh6NTY2Wm82WUVhdVkwSkt6NnhtRkZhQXludUJRczF1YWx3U3IxMlhjcTZPS1AwcGpibzRvZi1DM1E3Yk80QVZBUGtyQmd6U3dZOTkwZU0yTGtFdw?oc=5",
+    "published": "2026-12-09T18:03:55+00:00"
+   },
+   {
+    "title": "Gold Price Today on December 09, 2026 - USA Today",
+    "source": "USA Today",
+    "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNZnpQUF9tUGdJVFA3ci0tVWxic1Z2eW9rVHhtVEN2WGF0QjhYaFFCbjBmTkpEUGNuQmRPc2JlMHBUN182RXFjUzA5OTVDZ0E4bXFYdVdoQUlCOFg3MjdBamt6a1A4R1k5ZkI5dTh3TVpMRmJSUzZLclZVTUpyc1FJZXZ0Vm9YeGVqQWxjSTFrTmNrQmNXRUQzeWdlVjk5RkowUDlz?oc=5",
+    "published": "2026-12-09T21:04:00+00:00"
+   },
+   {
+    "title": "Gold price slips as Fed signals more rate hikes ahead in 2027 - Mining.com",
+    "source": "Mining.com",
+    "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNVE15SHlMSXI4N3ZZbWdUOU5QcGsteWViMm5tc0UwWWQ2U3d3eFVwUkJIVmZVUFlzcFA2U1AzLWY1SjFLbFRTZ3R6LTV3R2xjSmFEX3I3bHBXZ3d4V2xYLVVNN1pIZm9VNmxvQ09YVzFqdm9UNHhEeHJ1WkY5cU1OYlJBbS1FOHE3b3NKWHowSnlUR00?oc=5",
+    "published": "2026-12-09T20:06:43+00:00"
+   },
+   {
+    "title": "Gold price checks outrank the IPL in India's 2026 Google searches - PPC Land",
+    "source": "PPC Land",
+    "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPMzktMGpDNnFaOWpQOVBUSXBaQUJKYW51UWRBNUtMZlY4ZnRlRGZkXzR6UW16cmpaaVpZY0FnSDlnN0dQY3Izbnp6ZFBHRzRuT3IzbzZfd0dQSEdKMzNLeXd6d3czVmZKZGpXU1p0Z3RObHNXcE5JN3RlWWg2R2xxZ0F3RmdMclR5OGc?oc=5",
+    "published": "2026-12-09T18:00:00+00:00"
+   },
+   {
+    "title": "Fed Dashes Hopes Of Gold Rally After Signaling More Interest Rate Hikes - Forbes",
+    "source": "Forbes",
+    "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxObGNSU0p5b0ZybmE2bkYzdkV0VnRJeEx3bnFJQTdpcEs2R0RZSGlvVVNncEljNDh0Y2NrNHRLalR0OVhEQTFYTjE2SVpBMVFCWWNFYVQxQmVOeUdSNDdRX3Zpb21XRTRhYW1IR2Z1cm5Cc2tPSE91SElfY2tYSWJzTVFTMTluMktfZGx4RnFoTkdpR21WOVBTTGozWUxReXdQaTN2dm9QZTNfRVhXWWhZRUZOY0JWQ3MtSWM4emRYb05iZw?oc=5",
+    "published": "2026-12-09T20:06:00+00:00"
+   },
+   {
+    "title": "Gold prices hit with wave of selling as Fed raises rates signals two more hikes in 2027 - Kitco",
+    "source": "Kitco",
+    "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQM25MNExRckVWNGdGVnBuRUNFM2R6Wmo4cmJFNXFJZndqVXVELWd0ZExjckNrRkMyc2p6THh1Y0U3MUlwZFM3bmV6WXdKNmdmLVRtd2MzV0dtQkpmcTZSc0dVV2pLemNUQlZwdGdXNmxXejF5dkc0c0k3dnR2TVpTUzJmSlFnZXp6WVVkTTdlLVQta0hhZlRGXzUwRTNfeVIzQXJXX3NGWC1SOGhTVy0yRlhoTmdQbWhOdXFv?oc=5",
+    "published": "2026-12-09T19:11:23+00:00"
+   },
+   {
+    "title": "Gold Gains Ahead Of Fed Rate Decision \u2014 Strategist Says It\u2019s Making Him \u2018A Little Nervous\u2019 - Yahoo Finance",
+    "source": "Yahoo Finance",
+    "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPUTJUVThJZndjaFdBNS11b0xxZlVFNW43ZlFkZWZVTWUyWFhoMkNOWEl4NnB5Ulh5dWVPRzRQWXBQeHl2WkJ5d0lEcmNSc3hmbnlua1ZWbVlqUzEzaHh3ZFd4Y3FBNXI3YkNMeUZwN1JTMTNINWF0WnRlNDc1SjlVZUJzc1BUTkxGNTJNc05jdGZRbVVha0hHQXExdw?oc=5",
+    "published": "2026-12-09T17:31:51+00:00"
+   }
+  ]
+ }
+}

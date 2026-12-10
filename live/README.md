@@ -3,7 +3,7 @@
 **Research model portfolios, not financial advice.** Paper trading at closing prices with modelled costs;
 no real money. Managing other people's money in South Africa requires an FSCA licence.
 
-Started at the close on 2026-12-04. Last close recorded: **2026-12-09**. Updated automatically every weekday.
+Started at the close on 2026-12-04. Last close recorded: **2026-12-10**. Updated automatically every weekday.
 
 The official portfolios run the quarterly-rebalanced benchmark, because no strategy survived round 1.
 Shadow books run the five round-2 strategies with the same costs; see the [review rule](../PREREGISTRATION_ROUND2.md). Shadow S8 tilts by a Gemini model's daily reading of
@@ -34,36 +34,36 @@ market headlines ([how](../docs/S8_AI_NEWS.md), [every score](ai_news/scores.csv
 | SA Growth           | Shadow T3: Core and satellite                         | R1,002,892 | +0.29%               | -0.47%           |
 | SA Growth           | Shadow T4a: Low-cost risk parity                      | R1,003,063 | +0.31%               | -0.39%           |
 | SA Growth           | Shadow T4b: Low-cost dual momentum                    | R999,985   | -0.00%               | -0.17%           |
-| Global Conservative | Official (benchmark)                                  | US$100,412 | +0.41%               | -0.11%           |
-| Global Conservative | Shadow S8: AI news signal                             | US$100,355 | +0.35%               | -0.10%           |
-| Global Conservative | Shadow T1: Hybrid demon rebalancer with a crash brake | US$100,492 | +0.49%               | -0.05%           |
-| Global Conservative | Shadow T2: Growth-asset trend overlay with a buffer   | US$100,175 | +0.17%               | -0.03%           |
-| Global Conservative | Shadow T3: Core and satellite                         | US$100,338 | +0.34%               | -0.08%           |
-| Global Conservative | Shadow T4a: Low-cost risk parity                      | US$100,369 | +0.37%               | -0.05%           |
-| Global Conservative | Shadow T4b: Low-cost dual momentum                    | US$99,993  | -0.01%               | -0.13%           |
-| Global Balanced     | Official (benchmark)                                  | US$100,437 | +0.44%               | -0.28%           |
-| Global Balanced     | Shadow S8: AI news signal                             | US$100,387 | +0.39%               | -0.27%           |
-| Global Balanced     | Shadow T1: Hybrid demon rebalancer with a crash brake | US$100,591 | +0.59%               | -0.07%           |
-| Global Balanced     | Shadow T2: Growth-asset trend overlay with a buffer   | US$100,189 | +0.19%               | -0.03%           |
-| Global Balanced     | Shadow T3: Core and satellite                         | US$100,361 | +0.36%               | -0.22%           |
-| Global Balanced     | Shadow T4a: Low-cost risk parity                      | US$100,478 | +0.48%               | -0.09%           |
-| Global Balanced     | Shadow T4b: Low-cost dual momentum                    | US$99,949  | -0.05%               | -0.38%           |
-| Global Growth       | Official (benchmark)                                  | US$100,518 | +0.52%               | -0.34%           |
-| Global Growth       | Shadow S8: AI news signal                             | US$100,459 | +0.46%               | -0.33%           |
-| Global Growth       | Shadow T1: Hybrid demon rebalancer with a crash brake | US$100,733 | +0.73%               | -0.06%           |
-| Global Growth       | Shadow T2: Growth-asset trend overlay with a buffer   | US$100,111 | +0.11%               | -0.01%           |
-| Global Growth       | Shadow T3: Core and satellite                         | US$100,426 | +0.43%               | -0.26%           |
-| Global Growth       | Shadow T4a: Low-cost risk parity                      | US$100,511 | +0.51%               | -0.15%           |
-| Global Growth       | Shadow T4b: Low-cost dual momentum                    | US$99,949  | -0.05%               | -0.38%           |
+| Global Conservative | Official (benchmark)                                  | US$99,402  | -0.60%               | -1.01%           |
+| Global Conservative | Shadow S8: AI news signal                             | US$99,384  | -0.62%               | -0.97%           |
+| Global Conservative | Shadow T1: Hybrid demon rebalancer with a crash brake | US$99,900  | -0.10%               | -0.59%           |
+| Global Conservative | Shadow T2: Growth-asset trend overlay with a buffer   | US$100,277 | +0.28%               | -0.03%           |
+| Global Conservative | Shadow T3: Core and satellite                         | US$99,534  | -0.47%               | -0.80%           |
+| Global Conservative | Shadow T4a: Low-cost risk parity                      | US$100,082 | +0.08%               | -0.29%           |
+| Global Conservative | Shadow T4b: Low-cost dual momentum                    | US$99,408  | -0.59%               | -0.59%           |
+| Global Balanced     | Official (benchmark)                                  | US$98,544  | -1.46%               | -1.89%           |
+| Global Balanced     | Shadow S8: AI news signal                             | US$98,514  | -1.49%               | -1.87%           |
+| Global Balanced     | Shadow T1: Hybrid demon rebalancer with a crash brake | US$99,501  | -0.50%               | -1.08%           |
+| Global Balanced     | Shadow T2: Growth-asset trend overlay with a buffer   | US$100,298 | +0.30%               | -0.03%           |
+| Global Balanced     | Shadow T3: Core and satellite                         | US$98,848  | -1.15%               | -1.51%           |
+| Global Balanced     | Shadow T4a: Low-cost risk parity                      | US$99,829  | -0.17%               | -0.65%           |
+| Global Balanced     | Shadow T4b: Low-cost dual momentum                    | US$99,061  | -0.94%               | -0.94%           |
+| Global Growth       | Official (benchmark)                                  | US$97,858  | -2.14%               | -2.65%           |
+| Global Growth       | Shadow S8: AI news signal                             | US$97,825  | -2.18%               | -2.62%           |
+| Global Growth       | Shadow T1: Hybrid demon rebalancer with a crash brake | US$99,194  | -0.81%               | -1.53%           |
+| Global Growth       | Shadow T2: Growth-asset trend overlay with a buffer   | US$100,174 | +0.17%               | -0.01%           |
+| Global Growth       | Shadow T3: Core and satellite                         | US$98,299  | -1.70%               | -2.12%           |
+| Global Growth       | Shadow T4a: Low-cost risk parity                      | US$99,447  | -0.55%               | -1.06%           |
+| Global Growth       | Shadow T4b: Low-cost dual momentum                    | US$99,061  | -0.94%               | -0.94%           |
 
 ## Official holdings now
 
 - **SA Conservative:** sa_equity 22.1%, sa_property 5.0%, sa_govt_bonds 33.0%, sa_ilb 9.9%, sa_cash 14.9%, sa_gold 5.1%, gl_equity 10.0%
 - **SA Balanced:** sa_equity 35.2%, sa_property 5.0%, sa_govt_bonds 18.0%, sa_ilb 5.0%, sa_cash 5.0%, sa_gold 5.1%, gl_equity 21.9%, ust_mid 5.0%
 - **SA Growth:** sa_equity 42.2%, sa_property 5.0%, sa_govt_bonds 8.0%, sa_cash 5.0%, sa_gold 5.1%, gl_equity 29.8%, ust_mid 5.0%
-- **Global Conservative:** gl_equity 24.8%, ust_short 24.9%, ust_mid 20.0%, us_tips 10.0%, us_ig 10.0%, gl_gold 5.1%, bitcoin 2.2%, us_cash 3.0%
-- **Global Balanced:** gl_equity 47.7%, ust_mid 15.0%, ust_long 7.0%, us_tips 5.0%, us_ig 8.0%, us_hy 3.0%, gl_property 5.0%, gl_gold 4.0%, gl_commodities 2.0%, bitcoin 3.4%
-- **Global Growth:** gl_equity 66.5%, ust_mid 8.0%, ust_long 5.0%, us_hy 3.0%, gl_property 7.0%, gl_gold 3.0%, gl_commodities 2.0%, bitcoin 5.6%
+- **Global Conservative:** gl_equity 24.3%, ust_short 25.2%, ust_mid 20.3%, us_tips 10.1%, us_ig 10.1%, gl_gold 4.9%, bitcoin 2.1%, us_cash 3.0%
+- **Global Balanced:** gl_equity 47.1%, ust_mid 15.3%, ust_long 7.2%, us_tips 5.1%, us_ig 8.2%, us_hy 3.0%, gl_property 5.0%, gl_gold 4.0%, gl_commodities 2.0%, bitcoin 3.2%
+- **Global Growth:** gl_equity 66.2%, ust_mid 8.2%, ust_long 5.2%, us_hy 3.0%, gl_property 7.0%, gl_gold 3.0%, gl_commodities 2.0%, bitcoin 5.4%
 
 ## Latest official trades
 

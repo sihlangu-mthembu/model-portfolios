@@ -1,0 +1,235 @@
+{
+ "close_date": "2026-12-14",
+ "generated_utc": "2026-12-14T22:48:37.571346+00:00",
+ "model": "gemini-3.1-flash-lite",
+ "prompt_sha": "90a8618bed10",
+ "sa_equity": 0.0,
+ "global_equity": -0.5,
+ "bonds": 0.2,
+ "gold": -0.5,
+ "n_headlines": 34,
+ "rationale": "Global equities face pressure from tech volatility and bearish 2027 outlooks. Gold is declining due to a strong dollar and hawkish Fed rate expectations. Bonds show mixed signals with yields sliding despite fears of further hikes. South African equities lack clear directional catalysts in the provided headlines, warranting a neutral stance.",
+ "raw_answer": "{\n  \"sa_equity\": 0,\n  \"global_equity\": -0.5,\n  \"bonds\": 0.2,\n  \"gold\": -0.5,\n  \"rationale\": \"Global equities face pressure from tech volatility and bearish 2027 outlooks. Gold is declining due to a strong dollar and hawkish Fed rate expectations. Bonds show mixed signals with yields sliding despite fears of further hikes. South African equities lack clear directional catalysts in the provided headlines, warranting a neutral stance.\"\n}",
+ "sources_used": {
+  "South African equities": "google news",
+  "South African bonds and rand": "google news",
+  "Global equities": "google news",
+  "Bonds and interest rates": "google news",
+  "Gold": "google news"
+ },
+ "headlines": {
+  "South African equities": [
+   {
+    "title": "JSE\u2019s top shares gain up to 97% as benchmark slips in 2026 - Traders Union",
+    "source": "Traders Union",
+    "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPOWpva0lRYUFMZ2JwZXNKclpxeG5VZ1Z4dFlRUXo1Q0E5T3luS3UzVjMtdFZJZU9hblY2bVRmNGdhbUdpV01TZDROYXJZTTR6ZkJ5OFVrX2pSM3AxLU5UT3E0aFZEcjIzY01EdHk1Vm12QU5FLUY2RzEyM2tIdzBXdA?oc=5",
+    "published": "2026-12-13T19:39:36+00:00"
+   },
+   {
+    "title": "Coronation\u2019s performance fees halve from R487 million to R238 million as it shuns gold and AI - Daily Investor",
+    "source": "Daily Investor",
+    "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNd0pPRGc0TzhtSU1PYWRieHRWc0ZLSVhVQkI0cWJHUVF3OXJNSEJzNGVEUXowYkRVVU9OenpqelAtV1R5X2M1dnpFbTkwYkl1cTJ4WUZocVowa3R3M3dJelZNaFJKTHJ5bWFqRkhmanlpRjY0Tk80TmtNZXVvS19oSzdtd2Z5Y0NicnMtUFo3dVQ2b3dQWXRRVEc1eFBkdUpicXZTZXB3NTYwMlZuTDN2ZExHc0xHU0JEN3VacVVMU2cyZU1Hcnp0Q2lTZVhjUlpoNXc?oc=5",
+    "published": "2026-12-14T06:15:00+00:00"
+   }
+  ],
+  "South African bonds and rand": [],
+  "Global equities": [
+   {
+    "title": "Stock market today: Dow, S&P 500, Nasdaq retreat as tech slides, with Oracle earnings in focus - Yahoo Finance",
+    "source": "Yahoo Finance",
+    "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQUUV0M2x2aEdiNnhVdGFXeGRvXzhyYndMcW5uVDI5NTJVdlU1NWxwOUdmaTR5SVZtcFZUeG95WVFldlVYSGNJOXBDeTdaVU5uX1plYXVKcEc1N1pPVVczRGh6OWdSdFpKRl84SFFFVXlyY1h5NmFobDRoYmhpbkFsZ0Y3RldyaFByQnhMWk00MWNvbkR3N2dULWlNVjZna2x5a3BqQUkwX1R4WkNrSl9MaEh5MXg4aG9QUUE?oc=5",
+    "published": "2026-12-14T21:23:38+00:00"
+   },
+   {
+    "title": "The Vast Shadow Stock Market That Most People Can\u2019t Partake In - The New York Times",
+    "source": "The New York Times",
+    "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQczI5MmpUeHRSNEhYN1Ixd0dmOENoWmE2Z3NudTA3enFyWUQ1NmZ3RmxYS1UyeHFySE5TbmdYNEhfdkNEenVmclVoODc2bmNMWnR5OUZyQjBrTlkzb21udDE1TzVkMVU4NUZoYURQYzJ4Zl9WNlZ4VkdmN1pqd2ZoeExKSjI?oc=5",
+    "published": "2026-12-14T10:01:39+00:00"
+   },
+   {
+    "title": "If a Bear Market Arrives in 2027, History Says Investors Who Do This 1 Thing Can Still Win Out - The Motley Fool",
+    "source": "The Motley Fool",
+    "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNaDM0NlZ4amtIS0VlS3BoNWZxTzV2ODA4eDVXQ1lIclNOVkhBTmd6SXZqYW52TWR2TEI4TW54djVSZkIxQzViSlR6UWZGYVBLcVRRYjhaNkhLdjg5QWZrRlc1alNkb3QyWXhOZHZldnBERHQ4M1pUMHFvZy1sM0NNcXp1VlhWYnQ2OHpPVkl1eEVrQzZzZXI5VFVfNW9IVjF0MjQzbFFPWjkxQ2xIdGRoM1R2dWlOUXJnR3I5SjJydmRDT2huUkNYaTNWMzJna21nc3c?oc=5",
+    "published": "2026-12-14T22:15:02+00:00"
+   },
+   {
+    "title": "6 Blue-Chip Stocks to Buy Now and Hold for 2027 - Morningstar",
+    "source": "Morningstar",
+    "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQOXU0OUg4WXFRZDExa0dxMUNmTy1UZ0xfSUxZbGd5YUxuUE5ScXFVV1Z1NTVXZFBiOENvUWdOZEZpZlJDRGtzWGJiZHhnWU5rSWFJcHlQYjN1WGhXLTdKVTRjazh5eFFjMW5HMGtqbXk1aS1jMFdjRXRhSmRmOERCQXhzMVBTSkw3Sjd2Y055Vmx5OGJnY3B3?oc=5",
+    "published": "2026-12-14T21:50:26+00:00"
+   },
+   {
+    "title": "Bye, Bye American AI? Markets Adjust, Painfully, to the Big Change in Tech Stocks. - Barron's",
+    "source": "Barron's",
+    "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE9LWFFjYkN0S0RVQmN3TEhUSXFQblZwTUMwS0R2WWVsaDB2dndydERROFg2bkptVGtIRG1LYi1abl9UOXF6WVAyb0VjUTl1MWtCWEJ6bHFLN2YwT0N3RmJiZVpGN1ZjNlVNY1BiSnRfb3JDelNpUV9hSHRR?oc=5",
+    "published": "2026-12-14T10:15:00+00:00"
+   },
+   {
+    "title": "A rare Wall Street bear predicts negative stock returns in 2027. Here's his advice on how to invest. - Business Insider",
+    "source": "Business Insider",
+    "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxONGMtb3JFWm52aXk5T29NSmh1TnJrRXNhY3hCS056SzBtLUxncERYQzhJV0pwcVdmUWhFWEQzMWVWMDJsUEFRYURoT3VvaTdnY0R6djE0X0ZSeHRYQ0dKMWZ5WmVqMTZnb255eXhqNVFvbWR5MXNkLXJnVmFrc3Y1cW1VRzRrT0RpZnc1aEtUaDFrNHNa?oc=5",
+    "published": "2026-12-14T10:35:00+00:00"
+   },
+   {
+    "title": "Future Stock Market Returns Won\u2019t Look Like The Past - Real Investment Advice",
+    "source": "Real Investment Advice",
+    "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOVUtWa2k1OEctakhhUGtMOGtLX19HeFN3aDhORUpUS3ZraUhvclBtaTRsSFZhOFo1VlB4cHBTckVtSzI2b2R5OHBzQVlNb0FiQnhlM1ZZUGN3Z0pPaDc2WnMtVUVJRnVmdWFMYkpyREU4VTI5aF81X2N4cGtmOXRsQWVGa2F2MWxDN0xDaFExQ2x6NlZUWmtPSVFrZzFpZGJZOVJKSG9RVVQwQ1lZdWZ3NjRlX05ld2Z5U0RxWQ?oc=5",
+    "published": "2026-12-14T09:28:14+00:00"
+   },
+   {
+    "title": "Oracle Earnings: Will ORCL Stock Pop Or Drop? The Probabilities - Benzinga",
+    "source": "Benzinga",
+    "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQWGRsTEthWHNmVmpaSUVQTTROeU11dE0zYUE0eHpXSkhLNU9KTWNjcFppczNBb2o4cWp3TE9VTzYxWFFjb2J4ZldLSjhhQy1iUF9FTUFGQmlGYU8zdkU2VUNxang3b2UwZ215c1p5UnRSLXg5dnhxa3V3blR6SXdxVFFQRDRKRE9zZzE3amg2eGNTeUVfRE5wS0tXUDRjVi1oMDVXajJZaGVoWTk2QkE?oc=5",
+    "published": "2026-12-14T20:30:13+00:00"
+   },
+   {
+    "title": "Stock Market Today: Wall Street Sinks at Midday, Anthropic Bucks the Selloff Ahead of Oracle Earnings - TradingView",
+    "source": "TradingView",
+    "link": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxOZ2t2bXJ4NGd0Q2I2MWhXUHluR2dVcnVQbVI4akkwakZpSU1iRVFvZ01HNmhOdE41THRoUURvLWlrMmk0T3haNks3bWI1dXc3aXU4OFh2cXN2OTQ3c01QYTV5Y1cxeDVOanQ0MEVQbEcxd0dEbG04MTk0em5ZbkpDUTlZNkNoeUVfMjhxYzFtUGJza3lpeXZ6SXpDeXZTVTJRV1dIMG1wTGVFM0lpdDd1NzYzWjFudDNNZnAtWDFQaFFuYi1JcWdjNWxxd2pvV0xZaEJpZ2VoMXNoQ3gxNjJrdnk5U19hcFY2SlUzbWM3cw?oc=5",
+    "published": "2026-12-14T18:18:12+00:00"
+   },
+   {
+    "title": "Oracle stock climbs as Q2 earnings and revenue top estimates - Investing.com",
+    "source": "Investing.com",
+    "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOTXMzUTFqQUpVZFF4TFZndTdEM0tLbi1JdmhHUWM2ZWdjdURKY0dMNlFYZDh2aGFVZmw0ZEFqdHlOT2pTMkxRWUZjaEFRNmZzN0hCd0RwUUN3SW1UYkh4ZERVNTdNQmhuX2pqUUZQMXRYTTdzdG5JbmdDQnVRZUl3Y1pHZ0FfT1NSNXRyY0VFRUtyUE90eDhxd3lWOW5ab3c4UXVaQ1lOdVZrRW40VUpodXhWZEw3ZFpr?oc=5",
+    "published": "2026-12-14T21:25:34+00:00"
+   },
+   {
+    "title": "If This Correction Turns Into a Stock Market Crash, Warren Buffett Said This Is the 1 Move Every Investor Should Make First - Nasdaq",
+    "source": "Nasdaq",
+    "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPaGluS2k2MUFlS0pTNTFPb1hQcXpiRHZjbWNlX2tDNmlnNTdxYmVhUHhDb2RiOWpPQTRqb2VGbWJ1dVdrOXFZWG5FU0dJSFlNNVJ5dVdVSDJNSmh5N0dyd193eVFtZGtQN2FYS3NJRzZvX3JLZzlsWkxENk5uS0dnRnpyUzdjQ1VYVjhxbEVDemNCV0x2MGpBbV9PNFlrcklqaVhwakZ1NGkzbkhmbHVENTEyc2RJa3ZLVDJV?oc=5",
+    "published": "2026-12-14T15:20:00+00:00"
+   },
+   {
+    "title": "Is a Stock Market Crash Coming in 2027? Here's What History Says. - The Motley Fool",
+    "source": "The Motley Fool",
+    "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNRzVWX25POUtaZlVzUWZaeTE3U3p6emg3SHlaTlpaV2VVTnJZcjFSaWFENHRUX1BXaWlraWxlVHkyVnNTLWxLalRQNDhab2pmcndweGgxaEdDa2pEdS01YURNM21COEtTMW5BOGt5OFZ6WnZNZjhPQWlyZTR2ZlN2MnVoY2xqandkX2toR3M5MmVGOHNwa0taQmxRbkJocm0waFdaa0w2SUc?oc=5",
+    "published": "2026-12-14T16:15:02+00:00"
+   },
+   {
+    "title": "Stock Market Outlook For 2027\u2014 What Investors Can Expect In The First 6 Months - Forbes",
+    "source": "Forbes",
+    "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQWnRwc2NwUkF6X1ZBTGZHVlI4a0djb05fcFF3am5MSkhhVDZzbXZpdk5CTzlnU3ctUXlMX2FPUHJoN2x6Y2wyRFRuYjZWS0F6STFiUk5NdExLQUFZVzY1Unc2RENnQVFxMFIyeS1QZ09oeDE5Y3BYWlA1TUctUVBxcEpXSi1hMTdMazRKQXFNOHJDcXhjbjNlSkktcDdTNWxXaTVMTGZFM280SjVXeVVyTlA5MHVQRE5N?oc=5",
+    "published": "2026-12-14T12:00:00+00:00"
+   },
+   {
+    "title": "The Stock Market Is Entering a Historically Bullish Year: What 70 Years of Data Say Will Happen in 2027 - Nasdaq",
+    "source": "Nasdaq",
+    "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNZEJfWndFVElNOVg0VWRGaWhqd2VRMGlFUWt3bXlxVldJaFFkdWVWZloycjdsSk9QWHRTZ1drbnpvcmgxcVIxVnZxUVcwMUhDUzZ4Smh4cENNU0tSM2RoemllYVlBNnR4bDNSVllqMHYtazVvNkViV3VIc0Q3bUxnWjNHbmZyeWhKSWZ6YmZkeEhUcHVBbXZIcFQzSTNWX3hkOVItXzc4QnVBaHpGcFlsNmlzZ1RPbm1zMDlB?oc=5",
+    "published": "2026-12-14T10:20:00+00:00"
+   },
+   {
+    "title": "The Stock Market Is Sending a Warning Sign for Just the 3rd Time in Nearly 30 Years. Here Is Where History Says the S&P 500 Is Headed Next. - The Motley Fool",
+    "source": "The Motley Fool",
+    "link": "https://news.google.com/rss/articles/CBMikgJBVV95cUxQTUNFREZrQ25uY0cyYTNSQWdBSVctNldPY08zU051TTg2UGthNm9KVmdvS3hpLVU1dGZ3ZEJVOTJOZHBpa2Z4WFJ2MHN3Y0tRbmFaaks3MmJYTjd3Tng3THFXenJmdzVHeXQ1TUdubFVLaFVONEJmSW4zQWZLSW9fcGxELVRZLVhfRDdCWDFXX1BIQ0J6azdzemxXSUNJbjdvTXZPOWZqeW5EZVdSejFqU1dCQTc1WFdvRGxaNDV5QmRRcVlKWXZmWFg1OF9pQk1IR2YzMU1idHFGSkZXRU0xbHNDcDkxVXlrcUkxYjN4UV9aTkZpMEk0OXJsYXhSbjN6U0x1WFRWM3VVRjFIcG1qcVRR?oc=5",
+    "published": "2026-12-14T19:00:02+00:00"
+   }
+  ],
+  "Bonds and interest rates": [
+   {
+    "title": "U.S. Treasury Yield Spread Narrows to Two-Year Low on Prospect of More Fed Hikes - WSJ",
+    "source": "WSJ",
+    "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNdFpLSko1elFWcGx0Z2FKazVaWl9ad1FuMWhwaE9oclFaQzUtSkdudXhSUXR1eGl5SlkyUHRESzlBcFhaY0VicWViX09oLVlGNWVjQmpNNnA4Vk5qWGFuc2FyZ0lHSjRwQ0FGbGVTWWdYMEx2UzRwTkNVMHVoUHBQUk8yZERZNGhEZHgzV2RTbTVxWDVLSEhkQUhJQ3NHWVY2aDUxaTc0bkJ4eEdwN1p1WXU4emNBWWNLQVR4SjNwOA?oc=5",
+    "published": "2026-12-14T14:06:00+00:00"
+   },
+   {
+    "title": "Treasury yields slide as equities fall again to start the week - CNBC",
+    "source": "CNBC",
+    "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE93QnpjY1pWUkRoRXN5cEozcjVWUmVmMm9QRHl6R0R0ckNydld0aDVLa01iVnYxbFM1SFRmeVNsbmZfXzBmeUFfOFRtbE9DNEQ0ZGFNTXFvU0NMZVhHQVNSRlVuMXNsM2RLbXdvajdhNNIBdEFVX3lxTE51WlNaNjJSZ3NzdzNGZ2hDQnVsaHBRMFJNNzdVN0w2X2xrQ2ZRUWFmQlg1SUdPOGxyVW5ndTYwVjV6ZzJkblRrSHFDZVU1Vk1nM1pwdzJpZVRRb2w1VWpzTURlc2tFSEJaY19USm5DaU9VTG80?oc=5",
+    "published": "2026-12-14T09:27:04+00:00"
+   }
+  ],
+  "Gold": [
+   {
+    "title": "Gold could gain as Fed rate bets shift again, gold and silver ETFs increase despite price weakness \u2013 Heraeus - Kitco",
+    "source": "Kitco",
+    "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQS18tYnlUZ1FNU01fZ0llZWxxbXBDSWhwTG5wYVFsYlVIOGE3ZEhQRFN6dzN3QWtuanIzUHFsaDdfRHB6V3Y4Sm1xS2ZEbDhfNUxBcHFiY19jaExPOXhXOVkyb3l5Q0pnWVJnbG9xWGctODRUZ3dURV9Wd1dOWlVhOWd2ekZFTG5LRHhwVTJma2dlVkdZTnhVcVBtYk1pdU5vNy1IZVdjSllhMElTLVNBeVlLV3RfOTZ0?oc=5",
+    "published": "2026-12-14T15:55:24+00:00"
+   },
+   {
+    "title": "Gold's Worst Year in a Decade: 5 Likely Recovery Drivers for 2027 - Yahoo Finance",
+    "source": "Yahoo Finance",
+    "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxOQmZWbUJyaDJHOTZtdzNMZE81Y2VLTndva0RINnFsSzdXV3ZCbnJGT2VFMzZkQjEtNGRBWTAtQ3dBWGZ2UEZ0aVFwdWdUMHNtNW1SQ29HdHB6ZUM1NWRITnhvQ1VPcXpheG0xaFlyY2MtT2hVS0JlaFdFR25ZVlVaLXE1RC1NYUp0aTBDcmplbV9YYjhkUUNwa3Q3YkQtQQ?oc=5",
+    "published": "2026-12-14T14:34:00+00:00"
+   },
+   {
+    "title": "Gold price extends retreat on strong dollar, outlook for more Fed rate hikes (GLD:NYSEARCA) - Seeking Alpha",
+    "source": "Seeking Alpha",
+    "link": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxOTVJESFh0LUVUMnNpUjkzTjBPcGVqWDItZWF3Q2NlV0ZYejI2RDJ1Y0haTkczSWptdHZGSi1TSWNiWFBWSG5aV1BYOXNac01peG5Lbk1tV3FSSHA5eHoyTWJ5emtnNGJKNHRUNkhFa3J0ZURQTmV3cmk3M09TRVFYQW1RTFAydDhWNDZmQm8zUHVpQ2NWSWFSVVJUSUNrTklZb2NTX3JDZGJ1OHhYOXhJMXZ2a0d2d1ltaUE2anRGMi1vTTQ4RG0wdk1jcTRQMEIyMWNoajlUSDBGQ01oOEQtSm1UVDJEUnBicmc?oc=5",
+    "published": "2026-12-14T22:40:04+00:00"
+   },
+   {
+    "title": "Gold Price Forecast: XAU/USD sellers to retain control in the final full week of 2026 - FXStreet",
+    "source": "FXStreet",
+    "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQMGdiMG0yUWtJY1FUdV9DeXZnbjBTbUg1NjdfbHJuUWUyNkJZY1MxdGUzSE5HNTJkamJpTDBEN3h2NFRuMHhtQ2VmNkktR0V0WnlMMTRuN2pHWGlPOWhnMk9ZMktlMDRDMTBLZmR1Qklvb0ctTURjZXA1VGpld0VEN3VnaWp0MEU4RTA5NUNjZG5yTkI2NmZzZ0dxeG9uYktMcVpuN21ZcENXTC1JZWljMFh5LVpEYl9uckQ4OVRRc09JOXMxakJQcVlNQQ?oc=5",
+    "published": "2026-12-14T03:43:49+00:00"
+   },
+   {
+    "title": "Gold price outlook 2027: Upside potential outweighs downside risks, World Gold Council says - InvestmentNews",
+    "source": "InvestmentNews",
+    "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxPRlhEVy1Pbi1TSFdqNlU2NzhpX2ZSN2FQQzhvR2lFa1FKUV9ZX0hjLWQ3QTZaSkZKRGQzWmhWZElpMFNKLW5kLVZPWk9wWjMtSkhaQ1VEbG9KVmFhYlFvcms0V2NzcjZwc1VheDVtdE04ckRQT0dmdkZ6a0tleGhJenEwd2hwdXVlSUl2X241TERhcGQ2QzZtSWZfSFk1ZDJjNlBBelRaLXVoMUVKTEdZR2xHX1JGcklNMDVpbXFoak9FRVpIVWgzSzBBRkFCMENMR0JVcTUzQQ?oc=5",
+    "published": "2026-12-14T11:43:00+00:00"
+   },
+   {
+    "title": "Bank of Korea buys 350 kg of domestic gold, increases reserves for the first time since 2013 - Kitco",
+    "source": "Kitco",
+    "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQWmtJamJMRl9BSzIyWWJVTDNTTUVNRUpWc2VqVWV0NEZ6dmF3TVAydXh5X1V2ZWJmQTlKZ20ycHlxYWhZZUVYYTRkTFBkLTM3c2hOdTMyS2tXV1JJdktaa3UycnZDVkFTNEhZSWhDSFF5QTRUbzJqWDdjZWd4elpRbUd1cFdIT0lBRmJJQTVDbi1TSkMyQ3VwR0U4aGtKd1ZwYkRVUWYwUVE3Q1VGcHY3dGkxNjFWenlj?oc=5",
+    "published": "2026-12-14T16:40:31+00:00"
+   },
+   {
+    "title": "Gold\u2019s correction is a buying opportunity as debt and inflation head toward a collision in 2027 \u2013 Morton Wealth CEO - Kitco",
+    "source": "Kitco",
+    "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOcHZsSk5pSGdfME82S3NxcFJpdzBBLTNfSElmM3ZuWVY5VDd5WEFXYjl3dXNNN1RLZVNldDBRaEYteG9iOC1LVFJXUFdUWEpocFdxeFlqOWtnWERzWHNvZjd6emxXeEtoVnpxQmV1Yktaa3E5MWtnVU5sLUdtWlV5MlVrWFN0dC16UU5IZTd4X0RyVEYzSE43bVRhdXJRUHBxRDV3MXFKRU1mR18tT2RRUjdn?oc=5",
+    "published": "2026-12-14T19:15:22+00:00"
+   },
+   {
+    "title": "Gold falls on dollar strength, higher energy prices stir hawkish Fed bets - Reuters",
+    "source": "Reuters",
+    "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNSXRObjVLaVl3djVRaFFNb2tlNm1ZM0hCNF9QN05aRVo4dk9FRGJlSmw2c3JqVUpuQzNzRUJyLVBmb3hTZzA4WkxqWEhDS0pOZjJoZXhJRU9SbDNaTVRwYjU1dUFnTEpobWl1WGtsWnJITEx1d1kweDBoSlFyanJTa0NYdGcyRUdteWZtNW1WMTdKcTBOenc?oc=5",
+    "published": "2026-12-14T19:19:33+00:00"
+   },
+   {
+    "title": "Gold Price Today: Gold Falls 2.01% on December 14, 2026 - USA Today",
+    "source": "USA Today",
+    "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOOFNlcF95dHFxM0RmT0pCR0lwYU1Ub0ZGcUV6aF9MTnNlVk9pcHZ3dTduUVpXQUFIdGlJR3UtR1lhdnRsMmZybUg4R25xY1Q0dmx0TFRkdXpkTTJieG5XdVhrb2V6V256WEVRTGVKcWU1VHplWEhRQ2RLVFMyMi0wbU94N1ZQdWxYdkVUQWtKc1Fhd0wySkN0djlieUwxV1A3RTVj?oc=5",
+    "published": "2026-12-14T21:04:00+00:00"
+   },
+   {
+    "title": "Invest in gold?: The price outlook for 2027 as the market, U.S. dollar and rates weigh on metals - CNBC",
+    "source": "CNBC",
+    "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE4zZm4xV3B6N3RpallhbGVQQmVtUGZpU1dDckp5LVBaSHgwTDRWUTVSZXhDX3Nvc2ZNQmE2WjlJVk16Qnd4NmxsREVrdjk0ek5lcGthZ3RobzI1YnVXQzVLakU5MFhTWjk1bVNWeUdZdUUtUGtEaVpybm5n0gF_QVVfeXFMTXdXZ19iLXhKMVN1VmU4c3ZjYWdYWDhURVdHeTdYaHZCR2Nycm9BTHRXRElyTXV4bDhaWjRKdS1PeUNpOWk0MEZ5VEdsWHFVeHp4T2tkYUpoMjhaekNPWHNGM194NlExOFdKaF94TC1DNFZOMFlUTGJRMFZWcmVBWQ?oc=5",
+    "published": "2026-12-14T13:59:04+00:00"
+   },
+   {
+    "title": "Gold price outlook: will another pullback come before the recovery? - Kitco",
+    "source": "Kitco",
+    "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPX3B3Wm9RSXZxU0dWMXRpWkFkUHd1VTd3NHpBMWE4MDNEWkhrRm9ReUZHX0hDa19KRzdMRWNuMDFhNTh6OFN3U3pQM2ItUmJfRWhuUkJQWTFnLU12c3h5aDJnWHJlejNWaW1DclJwdXdjeXF0dkMwX1lKT3pMa1hIQ2pXbGpKTVNsbEN2TW9YUU9ZUjZCWVNZTWlNMA?oc=5",
+    "published": "2026-12-14T15:12:45+00:00"
+   },
+   {
+    "title": "Why the Gold Price, Bitcoin and U.S. Stocks Are Falling Together - StoneX",
+    "source": "StoneX",
+    "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQQ1Y2M2pyWHV0Q28zR2pISE9BZ0JEOXNpVlYwelNjMXBVRkJDMVpBdm9MNmg3NUNXd0p5a1BQendlb2NhNFJTQkpUR0Z1Ul8wRXlaRXdMSVpRYlk2Uy1idjdWRElFVzRBVEtkZzdBUFNDdG9NX3BHNllCcl9URDdhOTJETTRWR3pseEN4QTFsQ1JQWXhtUDQ5QW5JbExuR1E?oc=5",
+    "published": "2026-12-14T11:59:00+00:00"
+   },
+   {
+    "title": "Gold Price Over the Last 10 Years: The Moves That Shaped the Chart - GoldSilver",
+    "source": "GoldSilver",
+    "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPbzZvb1lhSG1idUJCSTFxa1JJcmdmajdvbVVMcjJ1c2VjZ2RqTGN2TDZWXzNZeXlBXzZNbUc3SWxOSExtYk53dEZWUkZGOUE1eVhHNXdFa0ZjeG5FUnA3RlAxa044Qy1TYkt0enhMZTE1cEE3UC13TGZyajV0eGlQcG1qLUZtZw?oc=5",
+    "published": "2026-12-14T15:08:34+00:00"
+   },
+   {
+    "title": "Gold price falls on dollar strength, higher energy prices stir hawkish Fed bets - Mining.com",
+    "source": "Mining.com",
+    "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQYk9OeFFObDZxMEt0a2hMSjMzbE1xOHlyRGo5WElZM3dZbng1SzhhOGhlRXpjSGVpMUpqMWdyYzNmeElVUXNsajNBaC1vbEtfTnFYVVdBSTQtOThTeDRRRFR5M0NENUFXTzQwa1lvVTlTRHFfUXFmVTFhWC1EZ3hpeWMwN3ZFZXc5QkdDNlNBUUsyYlBLMzJPWFo0VVFIbHI2NzVmM3hmaXNnUQ?oc=5",
+    "published": "2026-12-14T17:51:28+00:00"
+   },
+   {
+    "title": "Gold price extends retreat on strong dollar, outlook for more Fed rate hikes - TradingView",
+    "source": "TradingView",
+    "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOUXJqeU4yZVd3U1dINGtXdmJoaEQxaC1XMkY3emc2S1pmRG82bzJ1VWYyYllKZGlOcUNwTXJldzdUeVBzUGk5c2lTalRfWHpRcURoazZMdDRxdkZnb3FPdjFJZzZuM0J6MlE2SGRlOXZMeG1PVDF3Qm4td25LVnhrY2g1Tk00TkFtaGczeFU0OFgtc3EtSU9WaWRMbHFqQ3NuamtPZ0ZvUGp3Sl9uU2dxbmhjdk12Z1JLZ0djVS1FSXM3RTFjQ29rMkZPUkw2X0p0UGZabg?oc=5",
+    "published": "2026-12-14T22:40:04+00:00"
+   }
+  ]
+ }
+}

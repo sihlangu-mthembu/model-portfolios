@@ -13,27 +13,27 @@ market headlines ([how](../docs/S8_AI_NEWS.md), [every score](ai_news/scores.csv
 
 | Portfolio           | Book                                                  | Value      | Return since start   | Worst drawdown   |
 |:--------------------|:------------------------------------------------------|:-----------|:---------------------|:-----------------|
-| SA Conservative     | Official (benchmark)                                  | R998,954   | -0.10%               | -0.74%           |
-| SA Conservative     | Shadow S8: AI news signal                             | R998,567   | -0.14%               | -0.83%           |
-| SA Conservative     | Shadow T1: Hybrid demon rebalancer with a crash brake | R1,006,112 | +0.61%               | -0.47%           |
-| SA Conservative     | Shadow T2: Growth-asset trend overlay with a buffer   | R998,954   | -0.10%               | -0.74%           |
-| SA Conservative     | Shadow T3: Core and satellite                         | R998,546   | -0.15%               | -0.63%           |
-| SA Conservative     | Shadow T4a: Low-cost risk parity                      | R992,933   | -0.71%               | -1.05%           |
-| SA Conservative     | Shadow T4b: Low-cost dual momentum                    | R993,384   | -0.66%               | -0.76%           |
-| SA Balanced         | Official (benchmark)                                  | R989,324   | -1.07%               | -1.43%           |
-| SA Balanced         | Shadow S8: AI news signal                             | R988,868   | -1.11%               | -1.44%           |
-| SA Balanced         | Shadow T1: Hybrid demon rebalancer with a crash brake | R1,002,609 | +0.26%               | -0.68%           |
-| SA Balanced         | Shadow T2: Growth-asset trend overlay with a buffer   | R989,324   | -1.07%               | -1.43%           |
-| SA Balanced         | Shadow T3: Core and satellite                         | R989,937   | -1.01%               | -1.29%           |
-| SA Balanced         | Shadow T4a: Low-cost risk parity                      | R994,661   | -0.53%               | -1.04%           |
-| SA Balanced         | Shadow T4b: Low-cost dual momentum                    | R992,378   | -0.76%               | -0.86%           |
-| SA Growth           | Official (benchmark)                                  | R982,974   | -1.70%               | -2.07%           |
-| SA Growth           | Shadow S8: AI news signal                             | R982,514   | -1.75%               | -2.08%           |
-| SA Growth           | Shadow T1: Hybrid demon rebalancer with a crash brake | R1,000,039 | +0.00%               | -0.83%           |
-| SA Growth           | Shadow T2: Growth-asset trend overlay with a buffer   | R982,974   | -1.70%               | -2.07%           |
-| SA Growth           | Shadow T3: Core and satellite                         | R984,207   | -1.58%               | -1.86%           |
-| SA Growth           | Shadow T4a: Low-cost risk parity                      | R994,220   | -0.58%               | -1.21%           |
-| SA Growth           | Shadow T4b: Low-cost dual momentum                    | R993,512   | -0.65%               | -0.66%           |
+| SA Conservative     | Official (benchmark)                                  | R996,304   | -0.37%               | -0.74%           |
+| SA Conservative     | Shadow S8: AI news signal                             | R995,896   | -0.41%               | -0.83%           |
+| SA Conservative     | Shadow T1: Hybrid demon rebalancer with a crash brake | R1,004,521 | +0.45%               | -0.47%           |
+| SA Conservative     | Shadow T2: Growth-asset trend overlay with a buffer   | R996,304   | -0.37%               | -0.74%           |
+| SA Conservative     | Shadow T3: Core and satellite                         | R996,367   | -0.36%               | -0.64%           |
+| SA Conservative     | Shadow T4a: Low-cost risk parity                      | R990,419   | -0.96%               | -1.08%           |
+| SA Conservative     | Shadow T4b: Low-cost dual momentum                    | R992,753   | -0.72%               | -0.76%           |
+| SA Balanced         | Official (benchmark)                                  | R985,791   | -1.42%               | -1.78%           |
+| SA Balanced         | Shadow S8: AI news signal                             | R985,261   | -1.47%               | -1.80%           |
+| SA Balanced         | Shadow T1: Hybrid demon rebalancer with a crash brake | R1,000,864 | +0.09%               | -0.68%           |
+| SA Balanced         | Shadow T2: Growth-asset trend overlay with a buffer   | R985,791   | -1.42%               | -1.78%           |
+| SA Balanced         | Shadow T3: Core and satellite                         | R987,084   | -1.29%               | -1.57%           |
+| SA Balanced         | Shadow T4a: Low-cost risk parity                      | R993,697   | -0.63%               | -1.04%           |
+| SA Balanced         | Shadow T4b: Low-cost dual momentum                    | R991,649   | -0.84%               | -0.86%           |
+| SA Growth           | Official (benchmark)                                  | R978,656   | -2.13%               | -2.50%           |
+| SA Growth           | Shadow S8: AI news signal                             | R978,159   | -2.18%               | -2.51%           |
+| SA Growth           | Shadow T1: Hybrid demon rebalancer with a crash brake | R997,927   | -0.21%               | -0.83%           |
+| SA Growth           | Shadow T2: Growth-asset trend overlay with a buffer   | R978,656   | -2.13%               | -2.50%           |
+| SA Growth           | Shadow T3: Core and satellite                         | R980,679   | -1.93%               | -2.21%           |
+| SA Growth           | Shadow T4a: Low-cost risk parity                      | R993,260   | -0.67%               | -1.21%           |
+| SA Growth           | Shadow T4b: Low-cost dual momentum                    | R993,018   | -0.70%               | -0.70%           |
 | Global Conservative | Official (benchmark)                                  | US$98,939  | -1.06%               | -1.47%           |
 | Global Conservative | Shadow S8: AI news signal                             | US$98,999  | -1.00%               | -1.35%           |
 | Global Conservative | Shadow T1: Hybrid demon rebalancer with a crash brake | US$99,826  | -0.17%               | -0.66%           |
@@ -58,9 +58,9 @@ market headlines ([how](../docs/S8_AI_NEWS.md), [every score](ai_news/scores.csv
 
 ## Official holdings now
 
-- **SA Conservative:** sa_equity 21.7%, sa_property 5.0%, sa_govt_bonds 33.7%, sa_ilb 10.0%, sa_cash 15.0%, sa_gold 5.0%, gl_equity 9.6%
-- **SA Balanced:** sa_equity 34.8%, sa_property 5.1%, sa_govt_bonds 18.6%, sa_ilb 5.0%, sa_cash 5.0%, sa_gold 5.1%, gl_equity 21.3%, ust_mid 5.1%
-- **SA Growth:** sa_equity 42.0%, sa_property 5.1%, sa_govt_bonds 8.3%, sa_cash 5.1%, sa_gold 5.1%, gl_equity 29.3%, ust_mid 5.2%
+- **SA Conservative:** sa_equity 21.5%, sa_property 5.0%, sa_govt_bonds 33.8%, sa_ilb 10.0%, sa_cash 15.0%, sa_gold 5.0%, gl_equity 9.6%
+- **SA Balanced:** sa_equity 34.6%, sa_property 5.0%, sa_govt_bonds 18.6%, sa_ilb 5.0%, sa_cash 5.1%, sa_gold 5.1%, gl_equity 21.3%, ust_mid 5.2%
+- **SA Growth:** sa_equity 41.8%, sa_property 5.1%, sa_govt_bonds 8.3%, sa_cash 5.1%, sa_gold 5.1%, gl_equity 29.3%, ust_mid 5.2%
 - **Global Conservative:** gl_equity 23.8%, ust_short 25.3%, ust_mid 20.5%, us_tips 10.2%, us_ig 10.2%, gl_gold 4.9%, bitcoin 2.0%, us_cash 3.0%
 - **Global Balanced:** gl_equity 46.4%, ust_mid 15.6%, ust_long 7.3%, us_tips 5.2%, us_ig 8.3%, us_hy 3.1%, gl_property 5.1%, gl_gold 4.0%, gl_commodities 2.0%, bitcoin 3.1%
 - **Global Growth:** gl_equity 65.7%, ust_mid 8.4%, ust_long 5.3%, us_hy 3.1%, gl_property 7.2%, gl_gold 3.1%, gl_commodities 2.0%, bitcoin 5.2%

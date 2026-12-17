@@ -1,0 +1,259 @@
+{
+ "close_date": "2026-12-17",
+ "generated_utc": "2026-12-17T22:46:00.949839+00:00",
+ "model": "gemini-3.1-flash-lite",
+ "prompt_sha": "90a8618bed10",
+ "sa_equity": 0.0,
+ "global_equity": 0.8,
+ "bonds": -0.5,
+ "gold": 0.2,
+ "n_headlines": 38,
+ "rationale": "Global equities are buoyed by strong AI-driven tech rallies. Conversely, rising Treasury yields exert pressure on bond prices. South African equities remain neutral, awaiting a precious-metals recovery. Gold shows a slight positive bias as it benefits from a softening dollar, despite headwinds from elevated real yields.",
+ "raw_answer": "{\n  \"sa_equity\": 0,\n  \"global_equity\": 0.8,\n  \"bonds\": -0.5,\n  \"gold\": 0.2,\n  \"rationale\": \"Global equities are buoyed by strong AI-driven tech rallies. Conversely, rising Treasury yields exert pressure on bond prices. South African equities remain neutral, awaiting a precious-metals recovery. Gold shows a slight positive bias as it benefits from a softening dollar, despite headwinds from elevated real yields.\"\n}",
+ "sources_used": {
+  "South African equities": "google news",
+  "South African bonds and rand": "google news",
+  "Global equities": "google news",
+  "Bonds and interest rates": "google news",
+  "Gold": "google news"
+ },
+ "headlines": {
+  "South African equities": [
+   {
+    "title": "South African stocks rebound hinges on precious-metals recovery - Moneyweb",
+    "source": "Moneyweb",
+    "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPcUZCTTVJME9ReGZsbEhKdW02Zk9VWVRFZ3dlX21uNGFhdnVzVWpZN3NQM3REeUUtcWhmanVKajRwaHhOZEM3dDEyOEJZcmZvVU9oTTlpTmQzSExtQlVSTTNyT1JCbHpESHBMbE5tbll1QUoxWnhYeTA4Yy1wY1BvNUZEeUNNWDdrZVNiSG1jNmtoZDRzUnFsRDc4UlNmSnMyeWMxQVo5MA?oc=5",
+    "published": "2026-12-17T08:21:28+00:00"
+   },
+   {
+    "title": "JSE set for worst year since 2018, but experts eye 2027 comeback - News24",
+    "source": "News24",
+    "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOa3V0Um0xYjhzcjRoNGtSbUIxV0Y5eDZNTHA5MjdOd0VLREdIZ3ZYX29nRjlKcTNScHlBQURQUFV5VGpaU1RJOWlaQ2UzZFFaZ0hCZzgtVl9Dc1BHS2RLYTM5eUtOUUlDOHBmcWlMeERMdzF4UU1KNXZGQmQ2UUF2NHduX2gzUkplUWduRlRqbml3TGs4UnF3Wl9aU0dhZWhxUDk0dlNScjFYYi1CaE81RTl4Y3E2dlRHU0xEb3ZTOA?oc=5",
+    "published": "2026-12-17T09:36:57+00:00"
+   },
+   {
+    "title": "South African investors are missing out on big tech exposure - Daily Investor",
+    "source": "Daily Investor",
+    "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPWTBGX2N5UUdHcmF6U2p6cUpzTS03X04zS3ljcm1TcFluQXd3dG1wX3lhcWRqcDlpY21rS0psbGdGZ1hHX3p3VkRPTGNOaFhLbEpXaGhzbGJuSjloRlZkUHoyVTBVdHRkb29JTldlaWY2LWFEV3BjUXlFUEJzLWxsR01oMFFUdWxxVVBrVE9RUVJ2LWZOcUN1LXpYS2FNRnhYLXRVdl9Jdw?oc=5",
+    "published": "2026-12-17T14:00:00+00:00"
+   },
+   {
+    "title": "Naspers (JSE:NPN) Stock Looks Below Fair Value As 44% Gain Holds - Simply Wall St",
+    "source": "Simply Wall St",
+    "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPcnFfZFhkRnlmdVdwSW5pejVfdWlaSzZFWE5NVjhSa1ZZVDBZWVlLMGJGRXRYUDZSYlphUzB5QmN4dFdkS0N6UVBMODdpNzNhYjZybk5mZEZOaWhlbFlWakhyQTktMHdjQzVMV1dtNWh4S19PbUlNMXhTUkxuaTNOcDNESjlCZnBGdmY3Q015bTBSaFROTDhsSXF3ODNSaUszaE9JTWxXUzh2dmRFQk9wUXdkbHNWNVdtTVhOb192MFp0eDdMZkHSAcsBQVVfeXFMTXpjZjRramtsdnNiem1FR1hRSS1HQkNtVjZES2xTUkFibHNQWWtYUzBLWWZqRW10OUFzdG5wa25RcklySFdHcER2cVBBLW1iMzlReDk0SW5keDVRYU05c1labWtMUEZSTnJad0g2WFptcXlZSGxYSktXRjhyQy0wa1VRM1k3RW1XRnJ6RXdBYTI3ZW80M0Y4Vmo5cEo0a3VvVFZWaUlBaXVhWjFNQXpVV2NfZncxMnc0XzJZdHh3Rkt6dlJqRUdROVFJRGs?oc=5",
+    "published": "2026-12-17T09:11:30+00:00"
+   },
+   {
+    "title": "REG - South32 Limited - Daily Buy-Back Notification - TradingView",
+    "source": "TradingView",
+    "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOMThFTUpVRFh2VDdGYllGUjlGYWFPZmNGTlJrb2ZfSjZ6d2NaNUV3dXpoMGRXVk1TbWNwaGlRcU5LVUNOVTBmb3IyWTBNS2JiMjJBMUZGVVRWRmtQRjh0SDQzMXllOGYtdG5tclhoT21BMllaV3hMYW1HVU5Tb1ZzNldTTTNKNEY5TTNwYzRDNXNMM1cyNjQ2azNNdUQ2X1huS3gxdGE3c3dnd09HVnZKcktsUHRXVGhmQTM1a0txYm8?oc=5",
+    "published": "2026-12-17T09:34:53+00:00"
+   },
+   {
+    "title": "Thungela Resources Company Secretary Tovi Ellis Sells 1,285 Shares on JSE - kalkine.co.uk",
+    "source": "kalkine.co.uk",
+    "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPVVZnWW50NUh5Wkw2WmliLVI0dWVfcFdZMVVueGRBamZPaU9idElOTmVfQ2kxUXZnOEZKblhuX0k3N0QtNS1mcjNsWkJrQ3RlWkFHTmZHUlQtNUQtSWt2X2ZpV0xjX1RRZ2JZNHlxOEVFY3o3YVlpc2phUDdfc2tBYkxkakZzcGdNQl9VWkx4Uk9wUV9FblNNRDRPMEtEYnRCLUNyaE5LUmRvWU1sQnVBeWl5VQ?oc=5",
+    "published": "2026-12-17T11:30:00+00:00"
+   }
+  ],
+  "South African bonds and rand": [],
+  "Global equities": [
+   {
+    "title": "Stock market today: Nasdaq soars 4%, Dow and S&P 500 jump as Nvidia leads tech rally - Yahoo Finance",
+    "source": "Yahoo Finance",
+    "link": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxNeFlhRmhnUlRZY2c3dmdqNlZ6YnRhRUM5R2VKdHBYcFZNWGhqRGpjb3RyS1VKZTR1ckNNTjZzck92Y3J6SDMtV3d2WXJ2WWRMeU1qN0xMZW4zUHdsaURoR21INEttb2JpT3EyYmNVMDk3bXVMenJVRFk3SVZXQ09sSldKbzhfbzBxUks3ekNFTl9zcmxzVXB5aUlZTGdqZkFNbE9xdDN5Um9ROUtvdEItVlEyQWlHRFFLUFdBNXBPcEwzdWgyanVDMkx4ZzM0TEN4aHBBVTFiU1hOQlk2alBhWVFhZU5rZw?oc=5",
+    "published": "2026-12-17T21:03:30+00:00"
+   },
+   {
+    "title": "Cathie Wood Spent Nearly $7 Million on 2 Gene-Editing Stocks in a Single Day. Here's the One I'd Buy - The Motley Fool",
+    "source": "The Motley Fool",
+    "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPLThZN0pEalN6YUdqeXd0S1lCXzlGV0J3eU00ckhfZndpYzFVNEVGZmtxLW9BT0VaeGdSMWNkS2luWWE4VFI3dmFYU2ZWMW5CWW5jQ1NlMXRsdzQ5TGhvLVFCYjRYY2prLTVYTzJULTBZV0FScGJpQTVJc1RsMk5UQzJJS01QaW5qVV9idFhJWVZKMmIyOUNJYzBxYWJxb2Y3c0NSYVV6UllmZ2ZuaGlPUXZiQjJwV2U4clVqU0NtV3BOeFFEdXd1N3kwbkxCVUNFbTFvY2pR?oc=5",
+    "published": "2026-12-17T22:15:02+00:00"
+   },
+   {
+    "title": "Asian Stocks Set to Rise on AI Revival, Bonds Drop: Markets Wrap - Bloomberg.com",
+    "source": "Bloomberg.com",
+    "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOTlByQXJJMFA5akZNRFMtdTQ4WGhFRW84anJuYmE4UmowbjZrb0R1bi1xN0RuVG1Na0tYcU5SUHhjRjdVaXRxSUxkZEVjVllnWVRmQnVuczhwM1dXNWtmZUduWTFpVXNWNGpndDB2UlZydGRCWTFPLS11Q196c3RnQ1pJeG1aMVBJdTd1cHY1NFVlREI5?oc=5",
+    "published": "2026-12-17T22:19:55+00:00"
+   },
+   {
+    "title": "Wall Street rallies as Nvidia fears ease and confidence returns to AI trade - CNN",
+    "source": "CNN",
+    "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE8xT0psVjV0ZjZsc04wR3k3LUlQOXl4UkZEWEZnWVdpYU1UTzJISE0tcVhMU05xMFBDNFRJVHlMQlBQQ2g4T1N0cTlsRWt1TS1nVmp3ZV9UVlFvUDhBVFBZRmV2S0JVV1ZPeFBNd1BmRzkzOThE?oc=5",
+    "published": "2026-12-17T18:25:25+00:00"
+   },
+   {
+    "title": "Nvidia Stock Could Be Worth This Much If It Hits Wall Street's $725 Billion Revenue Forecast - The Motley Fool",
+    "source": "The Motley Fool",
+    "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQeVRLczFadzZ2d2ZoejA3RDZ2NzNvTFZQMHVjQXlJV3gtamx0d1BnMDBoN2hhYXVjWVM2YmZrU09tY05YOUNjZ1dKX3J2MnZYS2tiWmw5TU8xcVJJU3dNczBXVWNEaTFhRFBFZWhSTjE5WFFqVUZFWkJVV19JSEdiLWRwMXFLZFhhQlVQY05pNHFJYUFsODB0RmJJQmFzeE4wRTBnbEluS1h4UXBQTmFfTEt5b1N6aUR1aWlsaUR4ZGQzU2pFcFlUVndkdnRJOFJsV2Vj?oc=5",
+    "published": "2026-12-17T16:05:01+00:00"
+   },
+   {
+    "title": "Stock Market Today, Dec. 17: Nvidia Jumps on Renewed AI-Chip Demand Ahead of Micron Earnings - Yahoo Finance",
+    "source": "Yahoo Finance",
+    "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNMk1vdHhhbmR3UDNnZGxCTG5lZEUzb2p6LW93bTNqbXlQR0hIb0dMdHByWUVMbnZkRjZyRnpzdElKN05GU2FrY3BCbWVjeFBPLTN3Z3gzSnIzcndkMHZhWkVuN3VWS0hiWmNtd21ibzh2WUxRckk2ci0zMm9valgzWmw4eTA2alZXX1RYeUN6OUstTGhX?oc=5",
+    "published": "2026-12-17T22:06:54+00:00"
+   },
+   {
+    "title": "Dave Ramsey's Social Security Rule Is a Bet on the Stock Market. Suze Orman Calls Waiting Until 70 'a Risk-Free Return That Can't Be Beat.' Here's the Math for a 62-Year-Old - 24/7 Wall St.",
+    "source": "24/7 Wall St.",
+    "link": "https://news.google.com/rss/articles/CBMitAJBVV95cUxNUDRqZTRTZHBGVHlOR1dpT2wtODRpa0dwYVMzd0xMcG9aYnFMQVBWeU10XzliM2d4VGJtdGNhYnJRUFFTOGRGVnNkUXE2T0gwaEU5WGVmLVhzYTVHbERHaFo4OTRRQzlpTlRXeHBoSkwxOTNKMldIcUJEaUR6VzlZbUpRMlRNVFQzZ3lhaGhVSmVQQmdHcnRaOWYwNzVTZkFMUVIxcDFFSldaM3J3OXJvTm1uUUh2RXdMWGF5VTRXbzgzdVgxUjU4WldHalUway03c0ZaM0pYSXV4aXpsQVFzbmplVUNLYTBnME9QNF9CNUE0cXJGRDRGWlNDS2VqaUFORW5rMzRDT0J6eGd3d0dqVzB4TjBxZEhTbDJVODI3aTZQTXkwUm5GUW9JOUgzSGtMNlpTRg?oc=5",
+    "published": "2026-12-17T10:12:00+00:00"
+   },
+   {
+    "title": "After Weeks of Losses, AI Stocks Bounce Back - Morningstar",
+    "source": "Morningstar",
+    "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNbXppdURQLUdaa2FyVDRtNlYyczNDMVYyYzdvZGQ4aTJOX1RrblAtOTE0ZjA5aF95blN5Y3NsZDV3NU1xOWItSms4bTdMWXdWUTFkc2NuVzlrU2RDMzVVeFhzMG14VVVHOEEzTWh4THF2RjhjZTRZMmgySkt6bWpVSVpn?oc=5",
+    "published": "2026-12-17T20:39:31+00:00"
+   },
+   {
+    "title": "3 Worrying Signs For Stock Market Bulls - Seeking Alpha",
+    "source": "Seeking Alpha",
+    "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQUS05NGZaQzVocEpPUS1rak05UG1TM0NfajhmdzYzMHFfakZRaEZQaVc3d2Zjb0dWTVpTWmF5cU9DcFBoSFRHSnpCTTltbFJJdGpCWnlhX2ZQT0ZncHhBZHFXTzV2Si11eW5CVTNYWS1xdzBKcU5sTm5ORGdhVnM0UGNsYjFJUHM?oc=5",
+    "published": "2026-12-17T18:23:34+00:00"
+   },
+   {
+    "title": "Micron shares slip 5% despite record quarter, strong outlook - Investing.com",
+    "source": "Investing.com",
+    "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQb240MWlzd25XSXlOendnSm5kZUtINzU2am43eUN5bl9TbnBQYWRlWDllbzIwU2FtR3V0ZUlCcjcyeGxTWmFNSk1rYU5uQUdER1ZKTEE1QTRkdncwRjBSVDN3SG9pTm1qQlpXLXlSNWtkaXhGWGtIeHdFeF9PcTNyQnNIU2laMHBEQjZYaVFfRDhoc0FsV1MxNlBxMTNYdFJ6cVZpQ29oR09sRGVfUXhJS01pTC1Vdw?oc=5",
+    "published": "2026-12-17T21:17:57+00:00"
+   },
+   {
+    "title": "Asian stock markets climb amid renewed faith in AI boom - Al Jazeera",
+    "source": "Al Jazeera",
+    "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPS042a2F1WGg5U2RhRlZSZFBWYlU3WjNCaS1zOVdlLS1ZU25QSzFxc3dMLXdEN2RTbHNERnNGb1g3Q0wyQURuR043Z29DWmVNcEFWVnF6QXJHS1JvOW03NFlFcnlBZ0Mtcm1nbXA2TEJlUnFrQV94cFJlUTFOQTlzcExqV3FCYTRhdVFfU3JjdHFUaGFhZjFoWXVFY1c0a3R5N0HSAacBQVVfeXFMTmNhc3pxd283S1k3RGhINGFxczdIVGozZ1FVYWxLUUttQ1BPZW9mY1pvUHJSQ2FZWERiemlzUmpjcG56T2JDOUJ5b0sxMVZickZOTlcyUjZmZVpaUjJwRV9jZGpIUXUwSWljSTFYdlEwUE9pUGdZTEJjSHU3WW9yYTRvNXM4cmk2ZnNrTFljX041SkhMRTJ3bWxXSVJoeG5fUnhUWHZHak0?oc=5",
+    "published": "2026-12-17T10:20:07+00:00"
+   },
+   {
+    "title": "Stock Market Challenge tests Pittsburgh students\u2019 abilities on trading, finances - TribLIVE.com",
+    "source": "TribLIVE.com",
+    "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNT0JOejVKMC1QdDJkS0YzdVZ4NHJKVVcxcHVLbnU1cXY0ZzlNQU9CWlVHZTNzR0c1VmYtTUdCTmIzVjM1VnJyWmQ2dkFXLXhfY0duQVJfX1hBalptTFVTSFdUbkNWbUdCTEI1YWllTE5SZjMtZjBoVGlYQUNDdUpxYkpxYzFERGMtaGc2WDRNLTBtRmdkRnNHZDIzUkxqTWxwSUhudFNFa0ktUjdqN01DdFFFQzc0S2VJYnZmT2xRX0ZoTGM?oc=5",
+    "published": "2026-12-16T21:25:56+00:00"
+   },
+   {
+    "title": "US Stocks Soar on Exuberance Around AI Trade: Markets Wrap - Bloomberg.com",
+    "source": "Bloomberg.com",
+    "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQZklXeUI0OXFyNHNsTGVEWUV6MThNbFR0QUIyTHZmaDdtZWJvUUFUaTl0U1BSVUViMUJoWGZCZkg4RW1yZGZCSXpvVDNEbF9iUjBGR3NZdnVnR2RrZURDTThiUzg1VHUta1lmTzFHUDgwZmJLcEdyQ2VMbW9fQ2J3cnl5eFJxUHUxNkN5SEp6ZlJvQUJzNDZPTVFiMHpPSUMwcmhsdnhsdzd1bVM3U2pRWUJnbw?oc=5",
+    "published": "2026-12-17T21:35:51+00:00"
+   },
+   {
+    "title": "Stock Market Outlook For 2027\u2014What Investors Can Expect In The First 6 Months - Forbes",
+    "source": "Forbes",
+    "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQWnRwc2NwUkF6X1ZBTGZHVlI4a0djb05fcFF3am5MSkhhVDZzbXZpdk5CTzlnU3ctUXlMX2FPUHJoN2x6Y2wyRFRuYjZWS0F6STFiUk5NdExLQUFZVzY1Unc2RENnQVFxMFIyeS1QZ09oeDE5Y3BYWlA1TUctUVBxcEpXSi1hMTdMazRKQXFNOHJDcXhjbjNlSkktcDdTNWxXaTVMTGZFM280SjVXeVVyTlA5MHVQRE5N?oc=5",
+    "published": "2026-12-17T15:28:00+00:00"
+   },
+   {
+    "title": "Stock Market Midday, Dec. 17: Markets Rally as Tech Megacaps Rebound on Chip Optimism - Nasdaq",
+    "source": "Nasdaq",
+    "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNVGhXdFhFV0lEVjh5QTd1UWQ3OGE2MGVrVm5YZ2J2RVE4QUI3Z0p1VHBTTXgyblAwOUxpZWxNWGJjdGx4SjRQeWM3SEtDcUhzUEgtZ1dQZUllS3hjVEYwMXhSd3F1dVlWRHhreWs5eWY3N2RaQUNvR3A1SE8yUFJUblJhZFBvelh3WVZtR0VpcjhiUzZYX0dleVh5OGJ1d09QZjcxaG14QWZIZnNZ?oc=5",
+    "published": "2026-12-17T17:42:00+00:00"
+   }
+  ],
+  "Bonds and interest rates": [
+   {
+    "title": "Treasury yields rise for a second day as stocks recover and oil climbs - CNBC",
+    "source": "CNBC",
+    "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1CQkVVbVo3ODgzYjhOd2JwcGRjaVJqTzVhU3ZKZkJYY3NJYVFYTmptYjZTdks4UUI5TWVsN1VQbm1OSGFRRlViRzYyUEhXTUhMNzluNXpISE54bHMyWmg0eDJuLW94MktrVHR6TmF1QdIBdEFVX3lxTE1OZFlZMVpNYTFkeFBBZExhZVo4MTlaMFlVcWRMSEdlOVFJMGdDS0JqdVZGTzdVNWJrUHJadTdKRVpiQm5ycXYzSzlmUHZQUE5uWEFOOUt1OGxYSGdkc0VfWGR3Zmc5eVRNb0xiTXduWTIzNklo?oc=5",
+    "published": "2026-12-17T09:59:56+00:00"
+   },
+   {
+    "title": "UBS sees two more Fed hikes but says 10-year Treasury yield has probably peaked - investingLive",
+    "source": "investingLive",
+    "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNanFhYVNsX0tmQ0VXZWF3dTNYQjJrX1lmb1VqT2FMTWMwQlNCQ3VMc0NoNmR4ZlNZdFk4QkVYZ3RlRHF3NnM5YWFzZ2tUQmpHa2dCQ1ZZMUZzYklSdjFhbmdEMEtJeXA4Z2lIcWFCeFFkWjdCdjN3VDhuVjNPcHJkT3Q5b3BabHVmQ05YdGlMZktxVmx4RWJhMnZ6aHhwaW5MVWkzV0IyYWZ4cllkLXNIY0Vxd3l4MXUwS29wSw?oc=5",
+    "published": "2026-12-17T21:42:14+00:00"
+   }
+  ],
+  "Gold": [
+   {
+    "title": "Gold rises from two-week low as dollar eases, Fed outlook caps gains - Reuters",
+    "source": "Reuters",
+    "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNbGVXb0VYbm9NejRFdkpmZ3BJN0pIU2JOcmtISS1xZVQtRkdMUmtBU2QzTWQtbjRHS3J3U25tNTc5Yk1yNXF4SVE3c1BzMjNVck9jTjBzTTE2LWJQYVA4RU9hbXZxMzE4YnlqYW9pS2FaUWJ5X3p6dUFQV1VFbkNEYmRMMGx3cjlUZ09xTUZzSUlfS3RKMmFNQWlvT080bmRBLWRzS1RZNVFuUQ?oc=5",
+    "published": "2026-12-17T19:08:37+00:00"
+   },
+   {
+    "title": "Gold price nears $3,700/oz after U.S. weekly jobless claims fall to 181k - Kitco",
+    "source": "Kitco",
+    "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQdmdaTkxxVVhab3JfSWdZRWhHdU5QRFBfNDJLZDB3cUFJd1JuYWFpbXpFckpRbXh5dElTc3VsemlHYVlNVlNIR056bjVkTE5oVVl5b213S0xtMWYyWENUMmh4Y0xlQ29CY1gyQjZZSElxeHpVOThockdiNGlaVm5xYUlZdkVqNTVhdFRmRTR1ak0yQ1VCUE90SVJIWUUwRmFmYnh0bjFwRm55OVByZUdj?oc=5",
+    "published": "2026-12-17T13:30:30+00:00"
+   },
+   {
+    "title": "Gold Price Today on December 17, 2026 - USA Today",
+    "source": "USA Today",
+    "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPdEk2UktTYVJKU1pBMzh4RnM1SlA4NkhmcFJSUFBJc3hkNzN1NmFvMlpOQWE4cGNiOFREQkJ5UHNma3FIb2Zpcmh4VUdoMUkyNFdEcXZVbmdSaDdPdUtabEpxZXp4VXhSdEVfU3p2UV9IZFp4U0QtV0N1aWZhcFg0SW1MWlJoSGNicDZWSVU0VXU5aVhLQ19HSzhFMlNlakZDUGJR?oc=5",
+    "published": "2026-12-17T19:09:00+00:00"
+   },
+   {
+    "title": "Gold Price Short-term Outlook: XAU/USD Recovery on the Line After Post-Fed Selloff - www.stonex.com",
+    "source": "www.stonex.com",
+    "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPeGtyVEt3WmYzM0tzaHl6TUJFcEZSZHhZR1c0Q2RBcXd6ek0tOW5lRFpWYV8tcHdXbEs4RUg2UFlLZUh2MXJhRV9RLU5sVTQwS1l2T0JRR2FlT1lRck5TNndZOUxUbXlraFZKdGZTenI1aGVQckRDTHVwRjVHOFNjeFVyTFNkRTFhV2VyNl9QRk55ZFVxMVpUOFUxdjA5dE5lRnhyS2ppNnhWbktPTmc1bXBqX0ZGZEhOaEJCUzhZVVQ4LVFkU2U1aw?oc=5",
+    "published": "2026-12-17T06:43:47+00:00"
+   },
+   {
+    "title": "What Would It Take for Gold to Retest Its Previous High? - GoldSilver",
+    "source": "GoldSilver",
+    "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTFA4M1h3dmd1ZjZLanZsZGhvNUlwRFpoNUw0WkVlb3YtbkxyNmZ4aUVrbTJDMFdKVk5NU1JwQjRidTI1WGdZNFVUOTBJTmlNd2Q3U1JkS3VUU25GR0M2UGV5NnRYeFB4QzZMaW83VE42ZVgzZE9ZUlhjTVRHMA?oc=5",
+    "published": "2026-12-17T21:45:35+00:00"
+   },
+   {
+    "title": "Gold price rises from two-week low as dollar eases, Fed outlook caps gains - Mining.com",
+    "source": "Mining.com",
+    "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPSnVqU0l0ZWV5YzNhZ3FIQTVVT0ZnTk1EVW9mX1pGSTdMX0prMldqNXAyWGVhRjFEdWZjbGxhLXpaNU9DMUo5SFl6VXU1Wi1JMUVobEJkbFllblZIV3B4UUFmVEUwV2QyOGJhTzd6UndpZmYxOVU3WXpraEZ1VW5PVXVSMmxyZXQwTXJzUXdsNWw5NmduTVhHRXNxdUlWVkcwb2pj?oc=5",
+    "published": "2026-12-17T17:44:45+00:00"
+   },
+   {
+    "title": "Gold Price Outlook: Rallies Not Trusted as Real Yields Stay High - FXEmpire",
+    "source": "FXEmpire",
+    "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNUkZSVXJQWUNFR0pFb1ZLQW1HMFBJa2ZtUWxhYzhOcGN0Wm94ejlrVXpKdWhGOWVmeTY2ZkpPbmF5dUEtWGpmRzViZmJvVHl3YmJDb1hnZ2hacGJNdWhQZVdsREc2Q3kyTnVXRkNXTlVVekplTlY4MThPZnBKWkc4dVhmRW83UENvVklpekthNmdobGc2bmJOcmJPS193ZUxIR2hRWVpldXI4UUlpTGRqMXNia2o?oc=5",
+    "published": "2026-12-16T13:19:20+00:00"
+   },
+   {
+    "title": "Dollar's Big DXY Rebound Cuts Gold's 15% Annual Loss in Half for UK, Euro Investors - BullionVault",
+    "source": "BullionVault",
+    "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNZDJmZWwxY191ZUhKanJ0T204S3FHMmYzaXdWYW1RZ1AxS2J2UWxuZVlCdTJCbnJic0NoVV8tTVFUMDVJTlQxRTMzTXFiWGthWmFpeE5ZdkJPdDdfTWZOMVdMV1hOTlVnUDBTNDJOQ0pFMDZvZ25ERWtZQkFtVHJKYWpQelNZcGg3V084OEUyUV9ZWF9MZkQ5Sm5Ldw?oc=5",
+    "published": "2026-12-17T16:26:41+00:00"
+   },
+   {
+    "title": "India Gold Market Update: Price Dip Draws Buyers - Seeking Alpha",
+    "source": "Seeking Alpha",
+    "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPM25hNUdVbUFRaDJQanBPVUVYT1BvT1dWQ2UzNGMwaWFMVGdMVXlxcXNmbDJTTE9UUDZBR1FwQ1ltQURadXFQaHhpakR6U2R4MDU5d2FJc1lVMWdpU0c4WGpibVZrS2tuMkxKNEhsNDZMNVhWTmViODV4MEhKUE5PS05FY1M1YmpTRGhER0U4Z3F4QQ?oc=5",
+    "published": "2026-12-17T11:40:00+00:00"
+   },
+   {
+    "title": "Gold price in India: Rates on December 17 - FXStreet",
+    "source": "FXStreet",
+    "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPaWw3ZVE5NkxhM3NoemNfTmRjV2FONkppc1FKd2RzbWg1aXpwdlVBZG1wRnZSUU4xWEgya3ktSDZrTDh5N3ZvREN0SW90d2REZmVLRGtxNDJ6RHBENlF2TUF2LUZQWlFXTnJFQWREQTR2aU4tQUdXOXI0czM3RnR5d2JKajBJSjZTTXhrRUd5cWt4dUdXLVBjNnJqemE4ZURwRHRxT2ZB?oc=5",
+    "published": "2026-12-17T04:35:11+00:00"
+   },
+   {
+    "title": "Gold Rate Today in India, 17 Dec 2026 - Live 18K, 22K & 24K Gold Prices - Kotak Neo",
+    "source": "Kotak Neo",
+    "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE9oS1doakpSUWg2blRCZGtNeWp5UXFadUo5cVZtTzd5bzBsdHNnUHlsTG9KVEN5UGVMaENmNVNDSGxrVmVLaHgtYWRPeEE?oc=5",
+    "published": "2026-12-17T18:04:28+00:00"
+   },
+   {
+    "title": "Gold and silver rebound as U.S. dollar eases, Wall Street surges despite elevated Treasury yields \u2013 Kitco PM Report - Kitco",
+    "source": "Kitco",
+    "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNdmFiTDc3VjVTSEtoTHIzSWFTM29GeGZpUkV6dEt1SEVhU2NPUXR5aUxLTnljd2JBbV9YZUZGS01IdC1TZEFzSVVDeGtKQVh3dFBudk5ValBmYkhOYzBlVVJyUVd2b0cySXY1TzJ3RV9laTBjWE1aZlV5RzhPMUdsUkNVcjFya2xINk93dlM4UFVweHVHNlphSjBKQmR4MkJKYy1maUhTQjltM0ZOSm13aERFenNKdmNYMVFfV3pR?oc=5",
+    "published": "2026-12-17T21:55:17+00:00"
+   },
+   {
+    "title": "Gold could reach $5,000/oz in 2027, silver could reclaim $75/oz, but PGMs will remain under pressure \u2013 Heraeus - Kitco",
+    "source": "Kitco",
+    "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNYkVJMjF1YTVoeUN0VkRRdUlMYkhjWXlEYXpndEd6NHgyZFQtNzUxSVJsRTdfem1qV1laSTZZTGJxc19xdEowdFY5VjJENVdMdTZkSU9BbEFTMUk4Qm1oNFh5bmRNUzl3dEZ5S1RzenY2UUhYSl9SRG5oSlBtdmJSZTFCRGZTMVRWNm02d21DaUFvS19HUUNaTFBBNFU4NU1tbTM0MHVsY0k0V0d0ekFqbWM3WnVvamQz?oc=5",
+    "published": "2026-12-17T19:32:14+00:00"
+   },
+   {
+    "title": "Gold price today, Wednesday, December 16, 2026: Will gold prices have their worst year since 2013? - Yahoo Finance",
+    "source": "Yahoo Finance",
+    "link": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxQcjFZSnZ0cTBYTDl2aGVmbjJZNHpJVDd6SkdPYlBhODFxdnc2c1pyOThWMnMzWjNGWEIzNHkxV0VrR1VLVXJ4T1IzcFBnX25PNTRTTkpMM3dzVzZBaUF2Y3V3TmZ6T0d0QmtKRXJvcWUxcGlhXzdjd210X3F4Qkxkd2NYYjl5bGVyNUJPbmxuRU90MDAxbTlmNXprZjdJUkhTWEZ0NGtNS1JZLVh0LTF2RzhhSVYtSDE4OU9kUmFSYjV1cXVfMG15UjF2RllwRzlzVVFGekJBbk1OdEZ3QzlUUzBnQndDZmZrZENtYjZjX3dpNDZRNjZGeUdoN2VvZw?oc=5",
+    "published": "2026-12-16T12:22:31+00:00"
+   },
+   {
+    "title": "GLD Charges 0.40%. IAU Holds Gold Bullion for 0.25% - 24/7 Wall St.",
+    "source": "24/7 Wall St.",
+    "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNckRhOHZxMTFMNVVMTkFnQlNGN0M3SVJmc0JjV05Wb09VSUIxRFB5X3JUcXVEdks3NW9MRnpaREFHcUJxWWFzWERKZ09fRHl4NUpOaVY3YXJoRF9SVC12NF9Ld1p4cF9LLXFyNzROQ1hueEk2QnJhbi1BZGtCOEx6REJfMXhlQ1IxSDYxaFRjZnpkc0dYaF8yd0xINlU?oc=5",
+    "published": "2026-12-17T17:33:00+00:00"
+   }
+  ]
+ }
+}
